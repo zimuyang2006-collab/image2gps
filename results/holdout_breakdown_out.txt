@@ -1,0 +1,16 @@
+96 held-out photos (14 stations), database 984 photos
+floor (nearest database photo): mean 6.5 m, median 6.3 m, max 10.0 m
+database photos within 10 m of a held-out photo: median 10, none for 5 photos
+
+== D_ho (ConvNeXt)
+  final error mean 19.2 m, median 10.5 m
+  first photo within 10 m: rank 1 for 44%, within top 5 66%, within top 30 88%
+  top-1 photo error: median 12.3 m; top-1 > 25 m for 17%
+  photos with final error > 25 m: 18% of photos, but 55% of the total error (their mean 60 m); the rest: mean 10.4 m
+  without the > 25 m cases the mean would be 10.4 m
+== DINOv2 cls448 + D_ho
+  final error mean 16.3 m, median 10.6 m
+  first photo within 10 m: rank 1 for 47%, within top 5 74%, within top 30 86%
+  top-1 photo error: median 10.8 m; top-1 > 25 m for 12%
+  photos with final error > 25 m: 11% of photos, but 43% of the total error (their mean 61 m); the rest: mean 10.6 m
+  without the > 25 m cases the mean would be 10.6 m

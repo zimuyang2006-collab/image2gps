@@ -1,0 +1,1 @@
+0. recomputed vs stored rows of 16 old photos (min cosine): feat 0.9997, cells 0.9993, salad 1.0000, vlad 1.0000

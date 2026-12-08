@@ -1,0 +1,23 @@
+fine never-seen floor (7x7 locations, own photos LSO p5) = 0.296; synthetic gated 78/100
+knn_mask alone on gated synthetic: mean 35.84 m
+
+V0: synthetic mean by m 8:35.73  10:32.99  12:32.47  15:32.36  18:33.11  20:33.79  25:33.69  30:33.78   -> m = 15
+V1: synthetic mean by m 8:33.06  10:32.40  12:32.36  15:32.54  18:33.60  20:33.64  25:33.63  30:33.70   -> m = 12
+V2: synthetic mean by m 8:33.06  10:32.40  12:32.36  15:32.54  18:33.54  20:33.64  25:33.63  30:33.70   -> m = 12
+V3: synthetic mean by m 8:33.75  10:33.08  12:33.04  15:33.23  18:34.30  20:34.40  25:34.39  30:34.46   -> m = 12
+
+=== 10 course samples (each variant with its own m) ===
+file          kept   A        V0      V1      V2      V3   | LoFTR best inliers V0/V1/V2 | SIFT best
+IMG_7182.jpg     3   33.8    7.3     7.3     7.3     7.3   |     20/17/17 | 12
+IMG_7181.jpg     9    2.5    2.5     2.5     2.5     3.4   |    not gated | 87
+IMG_7179.jpg     8    2.4    2.4     2.4     2.4     2.4   |    not gated | 34
+IMG_7178.jpg     9   12.2   12.2    12.2    12.2     2.5   |    not gated | 77
+IMG_7088.jpg     7    8.0    8.0     8.0     8.0    11.5   |    not gated | 63
+IMG_7185.jpg     9    4.6    4.6     4.6     4.6     6.2   |    not gated | 66
+IMG_7183.jpg     2   20.4    3.4     3.4     3.4     3.4   |     16/16/16 | 9
+IMG_7184.jpg     8    5.5    5.5     5.5     5.5     5.5   |    not gated | 27
+IMG_6664.jpg     5   18.1   18.1    18.1    18.1    18.1   |       12/7/7 | 10
+IMG_7180.jpg     7    2.5    2.5     2.5     2.5     2.5   |    not gated | 32
+mean                11.01   6.66    6.66    6.66    6.29
+
+Caveat: 10 test images only, 8 from one spot. Synthetic photos are 384x512 (crop gains less there than on full-resolution test photos) and do not simulate the season change.

@@ -1,0 +1,23 @@
+never-seen floor (p5) = 0.411;  final position = mean of top-3 (fixed in advance)
+
+=== 10 course samples ===
+submission knn_mask (leaderboard 25.72 m)  mean  11.00  median   6.75  >25m 1
+G only (top-3)                             mean  10.35  median   6.59  >25m 1     [top-1 only: mean  11.83]
+C only (top-3)                             mean  14.34  median   7.11  >25m 1     [top-1 only: mean  17.27]
+RRF (top-3)                                mean  10.91  median   6.04  >25m 1     [top-1 only: mean  11.21]
+agree (top-3)                              mean  10.60  median   8.10  >25m 0     [top-1 only: mean  13.10]
+
+per sample: top-3 error m [rank of first photo within 10 m]
+                knn_mask         G only         C only            RRF          agree
+IMG_7182.jpg        33.8     20.4 [ 28]     60.8 [ 28]     37.2 [ 30]     20.4 [ 28]
+IMG_7181.jpg         2.5      7.0 [  1]      7.0 [  1]      7.0 [  1]      7.0 [  1]
+IMG_7179.jpg         2.4      2.5 [  1]      5.6 [  1]      2.5 [  1]      2.5 [  1]
+IMG_7178.jpg        12.2      2.0 [  1]      6.1 [  1]      2.0 [  1]      6.1 [  1]
+IMG_7088.jpg         8.0      4.4 [  2]      4.4 [  2]      4.4 [  2]      4.4 [  2]
+IMG_7185.jpg         4.6      6.2 [  1]      9.3 [  1]      6.2 [  1]      9.3 [  1]
+IMG_7183.jpg        20.4     23.3 [ 11]     19.8 [  3]     22.0 [  5]     23.3 [ 11]
+IMG_7184.jpg         5.5      9.2 [  1]      7.2 [  1]      5.9 [  1]      9.2 [  1]
+IMG_6664.jpg        18.1     26.0 [ 18]     21.2 [ 19]     19.9 [ 21]     21.2 [ 19]
+IMG_7180.jpg         2.5      2.5 [  1]      2.0 [  1]      2.0 [  1]      2.5 [  1]
+
+No setting was tuned on these 10 images. Caveat: only 10 test images, 8 from one spot.

@@ -1,0 +1,17 @@
+own photos: 1080 at 192 shooting stations (photos within 1 m grouped)
+photos per station: 5.6
+distance from a station to the nearest other station: median 5.9 m, p90 9.3 m, max 13.6 m
+covered box: 228 m (east-west) x 284 m (north-south)
+share of the box within 5 m of a station: 18%, within 10 m: 39%, farther than 20 m: 33%
+
+10 course samples: distance to the nearest station
+  IMG_7182.jpg    3.4 m
+  IMG_7181.jpg    3.4 m
+  IMG_7179.jpg    2.5 m
+  IMG_7178.jpg    2.5 m
+  IMG_7088.jpg    1.2 m
+  IMG_7185.jpg    6.2 m
+  IMG_7183.jpg    3.4 m
+  IMG_7184.jpg    5.9 m
+  IMG_6664.jpg    2.6 m
+  IMG_7180.jpg    2.5 m

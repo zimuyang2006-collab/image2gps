@@ -1,0 +1,8 @@
+submission_v61 = v6 + final rule for normal photos: candidates with >= max(20, 0.3*best) inliers, weights inliers**2
+                 + SALAD ViT-B matrices 4-bit (groups of 64, scale + zero), db_salad recomputed with the 4-bit SALAD
+holdout (v1/holdout_v61.py): sparse 11.15 -> 10.62 m, dense (after re-shooting, SHORT_ALL = 10) 6.63 -> 6.30 m
+database GPS denoising (station mean within 2.5 / 4 m): no effect (0.00 / -0.06 m), not used
+4-bit SALAD on holdout (v1/salad_quant_feats.py): sparse 10.35 m vs int8 10.69 m (within noise)
+eval_project_a.py, 10 samples: 4.16 m (v6 4.38); model.pt 159.7 MB
+compare with v6 on 120 photos, same session: 579 s vs 577 s; answers identical (< 0.5 m) 94 %, max difference 4.0 m
+leaderboard: v5c 12.54 m / 195 s, v6 12.15 m / 276 s

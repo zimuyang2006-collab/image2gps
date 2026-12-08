@@ -1,0 +1,80 @@
+
+=== val(241): error (m)   [kept = average share of patches that vote] ===
+global_knn5                      mean  14.10  median  10.00  max  120.7
+s4 3x3 free    all               mean  13.46  median  10.18  max  129.6  kept 1.00
+s4 3x3 free    top75%            mean  13.57  median  10.15  max  123.4  kept 0.78
+s4 3x3 free    top50%            mean  15.79  median  10.49  max  132.3  kept 0.44
+s4 3x3 free    z>4               mean  15.33  median  10.49  max  165.6  kept 0.61
+s4 3x3 free    z>5               mean  18.82  median  11.21  max  207.7  kept 0.31
+s4 3x3 spatial all               mean  13.94  median  10.04  max  116.9  kept 1.00
+s4 3x3 spatial top75%            mean  14.38  median  10.17  max  110.7  kept 0.78
+s4 3x3 spatial top50%            mean  16.29  median  10.69  max  139.9  kept 0.44
+s4 3x3 spatial z>4               mean  16.36  median  11.04  max  178.7  kept 0.61
+s4 3x3 spatial z>5               mean  20.13  median  11.48  max  211.5  kept 0.30
+s4 4x4 free    all               mean  14.45  median  10.37  max  159.3  kept 1.00
+s4 4x4 free    top75%            mean  15.12  median  10.63  max  157.2  kept 0.75
+s4 4x4 free    top50%            mean  15.76  median  10.35  max  139.1  kept 0.50
+s4 4x4 free    z>4               mean  15.37  median  10.44  max  138.4  kept 0.62
+s4 4x4 free    z>5               mean  18.78  median  11.64  max  153.9  kept 0.30
+s4 4x4 spatial all               mean  14.72  median  10.08  max  114.5  kept 1.00
+s4 4x4 spatial top75%            mean  15.33  median   9.96  max  140.5  kept 0.75
+s4 4x4 spatial top50%            mean  15.91  median  10.49  max  159.1  kept 0.50
+s4 4x4 spatial z>4               mean  15.97  median  10.00  max  124.3  kept 0.61
+s4 4x4 spatial z>5               mean  20.96  median  12.40  max  162.2  kept 0.29
+s3 4x4 free    all               mean  21.96  median  14.38  max  150.8  kept 1.00
+s3 4x4 free    top75%            mean  21.26  median  13.75  max  142.5  kept 0.75
+s3 4x4 free    top50%            mean  21.94  median  13.51  max  155.9  kept 0.50
+s3 4x4 free    z>4               mean  24.86  median  15.83  max  159.7  kept 0.29
+s3 4x4 free    z>5               mean  27.70  median  15.95  max  163.6  kept 0.19
+s3 4x4 spatial all               mean  25.53  median  19.11  max  130.4  kept 1.00
+s3 4x4 spatial top75%            mean  23.91  median  18.01  max  151.5  kept 0.75
+s3 4x4 spatial top50%            mean  22.99  median  16.42  max  131.7  kept 0.50
+s3 4x4 spatial z>4               mean  30.19  median  20.46  max  163.3  kept 0.17
+s3 4x4 spatial z>5               mean  31.94  median  22.00  max  163.3  kept 0.11
+
+=== samples(10): error (m)   [kept = average share of patches that vote] ===
+global_knn5                      mean  17.96  median  19.23  max   34.5
+s4 3x3 free    all               mean  23.30  median  11.42  max  106.8  kept 1.00
+s4 3x3 free    top75%            mean  23.58  median  13.76  max  108.3  kept 0.78
+s4 3x3 free    top50%            mean  26.87  median  18.53  max  104.6  kept 0.44
+s4 3x3 free    z>4               mean  28.50  median  21.01  max  108.3  kept 0.23
+s4 3x3 free    z>5               mean  31.38  median  23.16  max  113.0  kept 0.12
+s4 3x3 spatial all               mean  23.33  median  12.88  max  105.7  kept 1.00
+s4 3x3 spatial top75%            mean  23.81  median  13.89  max  112.0  kept 0.78
+s4 3x3 spatial top50%            mean  24.21  median  14.05  max  111.6  kept 0.44
+s4 3x3 spatial z>4               mean  29.98  median  23.94  max  113.0  kept 0.21
+s4 3x3 spatial z>5               mean  33.97  median  23.94  max  119.4  kept 0.13
+s4 4x4 free    all               mean  22.26  median   9.91  max   98.2  kept 1.00
+s4 4x4 free    top75%            mean  22.21  median  15.63  max   96.3  kept 0.75
+s4 4x4 free    top50%            mean  22.64  median  16.71  max   85.7  kept 0.50
+s4 4x4 free    z>4               mean  35.60  median  18.96  max  110.1  kept 0.28
+s4 4x4 free    z>5               mean  45.73  median  29.81  max  129.4  kept 0.13
+s4 4x4 spatial all               mean  23.93  median  12.93  max  106.8  kept 1.00
+s4 4x4 spatial top75%            mean  24.10  median  14.96  max  110.6  kept 0.75
+s4 4x4 spatial top50%            mean  24.24  median  17.85  max  102.8  kept 0.50
+s4 4x4 spatial z>4               mean  29.96  median  20.14  max  104.5  kept 0.28
+s4 4x4 spatial z>5               mean  30.88  median  25.53  max   99.1  kept 0.11
+s3 4x4 free    all               mean  50.43  median  35.19  max  146.9  kept 1.00
+s3 4x4 free    top75%            mean  37.35  median  16.94  max  149.4  kept 0.75
+s3 4x4 free    top50%            mean  32.87  median  23.16  max  104.5  kept 0.50
+s3 4x4 free    z>4               mean  34.10  median  29.38  max   73.1  kept 0.24
+s3 4x4 free    z>5               mean  35.61  median  24.42  max   73.1  kept 0.09
+s3 4x4 spatial all               mean  62.44  median  40.91  max  143.4  kept 1.00
+s3 4x4 spatial top75%            mean  42.03  median  26.20  max  137.7  kept 0.75
+s3 4x4 spatial top50%            mean  35.65  median  26.13  max   86.1  kept 0.50
+s3 4x4 spatial z>4               mean  40.12  median  29.42  max   78.9  kept 0.09
+s3 4x4 spatial z>5               mean  41.41  median  32.96  max   78.9  kept 0.06
+
+per-sample error (m): global_knn5 | s4 4x4 spatial all | s4 4x4 spatial top50%
+IMG_7182.jpg     34.5   106.8   102.8
+IMG_7181.jpg      5.1    10.0    10.7
+IMG_7179.jpg     27.2    11.8     3.4
+IMG_7178.jpg     23.9    23.3    22.9
+IMG_7088.jpg      6.1     6.5    17.4
+IMG_7185.jpg      4.7     4.2     3.0
+IMG_7183.jpg     27.3    26.7    33.2
+IMG_7184.jpg     14.5    14.1    18.8
+IMG_6664.jpg     33.7    30.3    18.3
+IMG_7180.jpg      2.5     5.8    11.9
+
+z-score distribution of patches (s4 4x4 spatial, val+samples): p5=3.11  p25=3.66  p50=4.24  p75=5.12  p95=6.73

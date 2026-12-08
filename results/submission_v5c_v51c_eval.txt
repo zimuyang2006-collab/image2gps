@@ -1,0 +1,4 @@
+﻿submission_v5c  = submission_v5 with int8 weights (ConvNeXt, SALAD ViT-B, LoFTR; per-channel scale) and int8 db_cells / db_salad
+  model.pt 158.3 MB; vs v5 on 120 photos: 98 % identical answers (< 0.5 m), max difference 4.1 m; samples 4.70 m (v5 4.59)
+submission_v51c = submission_v5c + 'summer' database (foliage recoloured to September green; max(original, summer))
+  model.pt 168.5 MB (zip 151.0 MB); eval_project_a.py, 10 samples: 4.71 m

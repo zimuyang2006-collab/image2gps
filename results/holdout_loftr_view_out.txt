@@ -1,0 +1,26 @@
+holdout (96 photos of 14 unseen stations, database 984); retrieval DINOv2 cls448 + D_ho; K = 30
+retrieval only (A): mean 16.28 m
+
+ rule     M   mean  median   >25m  accepted
+ most     15   15.96    9.40  10.4%   85/96
+ most     20   15.32    9.40   9.4%   82/96
+ most     30   15.51    9.40  10.4%   72/96
+ scale    15   24.79   15.41  29.2%   85/96
+ scale    20   20.92   13.35  22.9%   82/96
+ scale    30   19.25   10.65  18.8%   72/96
+ rot      15   21.33   14.00  21.9%   85/96
+ rot      20   20.59   12.74  19.8%   82/96
+ rot      30   18.04    9.71  17.7%   72/96
+ both     15   22.08   14.50  25.0%   85/96
+ both     20   20.46   12.53  20.8%   82/96
+ both     30   18.30   10.61  17.7%   72/96
+ wscore   15   19.23   10.90  18.8%   85/96
+ wscore   20   18.50   10.35  17.7%   82/96
+ wscore   30   17.81    9.71  17.7%   72/96
+
+same-scene candidates (>= 15 inliers): photo within 10 m vs photo > 25 m from the held-out photo
+  count               200     182
+  inliers median       36      21
+  |log scale| med    0.21    0.14
+  rotation med deg   18.7    23.7
+  forward |t_z| med  0.79    0.65

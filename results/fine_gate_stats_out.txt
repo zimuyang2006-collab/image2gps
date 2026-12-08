@@ -1,0 +1,18 @@
+never-seen fine locations (out of 49):
+  normal own photos (LSO)    p10    0  p25    0  median    2  p75    4  p90    7
+  synthetic pasted-object    p10   12  p25   14  median   19  p75   23  p90   25
+  share of photos at or above a threshold t:   t:    5    8   10   12   15   20   25
+  normal own                                 0.18 0.06 0.03 0.01 0.01 0.00 0.00
+  synthetic                                  1.00 0.99 0.95 0.91 0.73 0.47 0.16
+
+10 course samples: never-seen fine (of 49) | kept 3x3 cells (of 9) now
+  IMG_7182.jpg   16 | 3
+  IMG_7181.jpg    1 | 9
+  IMG_7179.jpg    1 | 8
+  IMG_7178.jpg   11 | 9
+  IMG_7088.jpg    9 | 7
+  IMG_7185.jpg    3 | 9
+  IMG_7183.jpg   19 | 2
+  IMG_7184.jpg    8 | 8
+  IMG_6664.jpg    7 | 5
+  IMG_7180.jpg    7 | 7

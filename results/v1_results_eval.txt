@@ -1,0 +1,7 @@
+
+===== Local backend check on val set, 2026/11/27 ÷‹ŒÂ 13:14:17.59 =====
+A_r18_reg_noaug   avg_distance_m=38.250   total_infer_s=2.116
+B_r18_reg_aug   avg_distance_m=34.187   total_infer_s=2.099
+C_cnxt_reg_aug   avg_distance_m=23.717   total_infer_s=5.252
+D_all   avg_distance_m=?   total_infer_s=?
+D_cnxt_cls_aug   avg_distance_m=15.065   total_infer_s=5.162

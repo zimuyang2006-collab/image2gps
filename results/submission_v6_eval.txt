@@ -1,0 +1,5 @@
+﻿submission_v6 = v5c + DINOv2-S patch VLAD as third retrieval score + LoFTR 320 for normal photos (gated photos keep 256)
+holdout (v1/holdout_v6_sweep.py): sparse 11.15 m (v5c config 12.09), dense 6.63 m with SHORT_ALL = 10 (v5c 7.69)
+eval_project_a.py, 10 samples: 4.38 m (check only); model.pt 195.3 MB (zip 175.4 MB)
+stress test 120 photos, 8 threads, same session: v6 339.0 s, v5c 250.6 s (ratio 1.35; v5c on the server: 195 s -> v6 about 265 s)
+leaderboard: v5c 12.54 m, 195 s

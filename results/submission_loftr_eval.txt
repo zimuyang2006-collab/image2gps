@@ -1,0 +1,8 @@
+﻿submission_loftr evaluated with 5190 final template/eval_project_a.py on the 10 course samples, CPU only (CUDA hidden, kornia NOT on the path)
+num_examples: 10
+avg_infer_ms: 2624.625
+total_infer_s: 26.246
+avg_distance_m: 6.657
+settings: LoFTR long edge 256, accept if best >= 15 inliers (chosen on synthetic pasted-object own photos, v1/loftr_synth_calib.py),
+gate: LoFTR only if >= 4 of 9 cells never seen (fixed in advance), shortlist 30
+baseline submission_knn_mask: avg_distance_m 11.013

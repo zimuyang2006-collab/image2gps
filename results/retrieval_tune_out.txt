@@ -1,0 +1,33 @@
+LSO on all 1080 own photos (database without photos within 2.5 m of the query); samples shown as a check
+
+reference (= submission_knn_mask rule: dall, no DBA/QE, mean K=10 T=0.1): LSO mean 7.39  median 6.65  >25m 1.0% | samples 11.01
+
+best 25 by LSO mean:
+  LSO mean  median  >25m  | samples | descriptor      dba qe  rule  K   T     h
+     7.39    6.65  1.0% |   11.01 | dall              0  0  mean  10  0.10    0
+     7.46    6.68  0.7% |   11.92 | dall              0  0  mean  20  0.10    0
+     7.46    6.80  1.1% |   10.61 | dall              0  0  mean  20  0.05    0
+     7.51    6.64  1.0% |   11.57 | dall              0  0  mean  10  0.20    0
+     7.54    6.88  1.1% |   10.14 | dall              0  0  mean  10  0.05    0
+     7.54    6.74  1.1% |   10.41 | dall              2  0  mean  20  0.05    0
+     7.54    6.73  0.7% |   11.54 | dall              2  0  mean  20  0.10    0
+     7.56    6.78  1.0% |   10.59 | dall              4  0  mean  20  0.05    0
+     7.61    6.86  0.7% |   11.49 | dall              4  0  mean  20  0.10    0
+     7.67    7.02  1.2% |    9.69 | dall              0  0  mean   5  0.10    0
+     7.68    6.74  1.0% |   11.10 | dall              2  0  mean  10  0.10    0
+     7.72    6.98  1.0% |   10.44 | dall              2  0  mean  10  0.05    0
+     7.74    7.06  1.0% |   14.91 | dall+crop         0  0  mean  20  0.05    0
+     7.75    6.86  1.2% |    9.85 | dall              0  0  mean   5  0.20    0
+     7.76    6.65  1.1% |   16.35 | dall+crop         0  0  mean  10  0.10    0
+     7.76    7.00  1.1% |   11.01 | dall              4  0  mean  10  0.05    0
+     7.78    6.99  0.9% |   12.28 | dall              2  0  mean  20  0.20    0
+     7.78    6.88  0.9% |   11.40 | dall              4  0  mean  10  0.10    0
+     7.79    6.90  0.9% |   11.54 | dall              2  0  mean  10  0.20    0
+     7.79    6.85  1.3% |   17.80 | dall+crop         0  0  mean   5  0.10    0
+     7.81    7.00  1.3% |   12.58 | dall              0  0  mean  20  0.20    0
+     7.82    7.02  1.3% |   16.82 | dall+crop         0  0  mean  10  0.05    0
+     7.83    7.05  1.0% |   12.01 | dall              4  0  mean  20  0.20    0
+     7.84    7.24  1.4% |    9.47 | dall              0  0  mean   5  0.05    0
+     7.87    6.99  1.3% |   14.15 | dall+crop         0  0  mean  20  0.10    0
+best for dall           : LSO 7.39 (median 6.65) samples 11.01  dba 0 qe 0 mean K 10 T 0.1 h 0
+best for dall+crop      : LSO 7.74 (median 7.06) samples 14.91  dba 0 qe 0 mean K 20 T 0.05 h 0

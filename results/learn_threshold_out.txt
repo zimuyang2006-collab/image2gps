@@ -1,0 +1,35 @@
+Threshold range [0.0, 0.15], 31 steps; leave-station-out radius 2.5 m; min 2 cells vote.
+
+=== LEARNING on 1080 own photos (leave-station-out) ===
+3x3 free    photo   learned tau 0.0000  mean   8.79 m (tau=0:   8.79)  median  7.55  cells kept 1.00  <- at range edge, widen range
+3x3 free    median  learned tau 0.0000  mean  11.12 m (tau=0:  11.12)  median  9.00  cells kept 1.00  <- at range edge, widen range
+3x3 spatial photo   learned tau 0.0000  mean   8.77 m (tau=0:   8.77)  median  7.63  cells kept 1.00  <- at range edge, widen range
+3x3 spatial median  learned tau 0.0150  mean  10.90 m (tau=0:  10.91)  median  9.01  cells kept 0.92
+4x4 free    photo   learned tau 0.0050  mean   8.83 m (tau=0:   8.85)  median  7.64  cells kept 0.96
+4x4 free    median  learned tau 0.0000  mean  10.82 m (tau=0:  10.82)  median  8.99  cells kept 1.00  <- at range edge, widen range
+4x4 spatial photo   learned tau 0.0000  mean   8.96 m (tau=0:   8.96)  median  7.80  cells kept 1.00  <- at range edge, widen range
+4x4 spatial median  learned tau 0.0000  mean  10.95 m (tau=0:  10.95)  median  9.05  cells kept 1.00  <- at range edge, widen range
+4x3 free    photo   learned tau 0.0050  mean   8.86 m (tau=0:   8.90)  median  7.61  cells kept 0.97
+4x3 free    median  learned tau 0.0000  mean  11.34 m (tau=0:  11.34)  median  8.78  cells kept 1.00  <- at range edge, widen range
+4x3 spatial photo   learned tau 0.0050  mean   8.98 m (tau=0:   8.98)  median  7.72  cells kept 0.97
+4x3 spatial median  learned tau 0.0000  mean  11.31 m (tau=0:  11.31)  median  9.01  cells kept 1.00  <- at range edge, widen range
+margin distribution (all cells): p5=0.0076  p25=0.0415  p50=0.0904  p75=0.1562  p95=0.2814
+
+CHOSEN on training photos only: 3x3 spatial photo, tau = 0.0000
+
+=== TEST on 10 course samples (used once, after all choices) ===
+D_all output (leaderboard version): mean  18.98  median  11.16
+chosen config, all cells vote     : mean  16.71  median   5.72
+chosen config, learned tau        : mean  16.71  median   5.72
+IMG_7182.jpg   D_all output    94.0   cells all    94.2   learned tau    94.2   cells kept 9/9
+IMG_7181.jpg   D_all output     4.5   cells all     4.1   learned tau     4.1   cells kept 9/9
+IMG_7179.jpg   D_all output     2.2   cells all     3.2   learned tau     3.2   cells kept 9/9
+IMG_7178.jpg   D_all output    17.2   cells all     0.9   learned tau     0.9   cells kept 9/9
+IMG_7088.jpg   D_all output     4.8   cells all     8.0   learned tau     8.0   cells kept 9/9
+IMG_7185.jpg   D_all output     7.0   cells all     3.4   learned tau     3.4   cells kept 9/9
+IMG_7183.jpg   D_all output    26.6   cells all    26.3   learned tau    26.3   cells kept 9/9
+IMG_7184.jpg   D_all output    15.3   cells all     7.3   learned tau     7.3   cells kept 9/9
+IMG_6664.jpg   D_all output    17.0   cells all    18.0   learned tau    18.0   cells kept 9/9
+IMG_7180.jpg   D_all output     1.2   cells all     1.7   learned tau     1.7   cells kept 9/9
+
+Caveats: D_all has seen the 1080 photos in training (learning set is optimistic, no season change); only 10 test images, 8 from one spot.

@@ -1,0 +1,33 @@
+synthetic 'never-seen object' queries: 100 own photos + pasted object (40-70 % of frame); 78 pass the gate (>= 4 of 9 cells never seen)
+on those, knn_mask alone: mean 35.84 m
+
+rule                 mean    median  accepted
+abs      10         32.99   19.75   39/78
+abs      12         32.47   19.09   34/78
+abs      15         32.36   18.55   30/78   <- chosen
+abs      18         33.11   19.36   26/78
+abs      20         33.79   20.06   24/78
+abs      25         33.69   19.70   22/78
+abs      30         33.78   19.70   17/78
+abs      40         33.83   19.70   10/78
+ratio   1.5         33.30   20.06   21/78
+ratio   2.0         33.21   20.06   14/78
+ratio   2.5         34.54   20.16    9/78
+ratio   3.0         35.35   20.90    7/78
+ratio   4.0         35.37   20.90    5/78
+
+=== 10 course samples, chosen rule ('abs', 15) (gate: kept cells <= 5) ===
+file          kept  A err | LoFTR best (dist)  2nd | used  | final err
+IMG_7182.jpg     3   33.8 |   20 (  7.3 m)    7 | LoFTR |    7.3
+IMG_7181.jpg     9    2.5 |    - (  not run)    - | A     |    2.5
+IMG_7179.jpg     8    2.4 |    - (  not run)    - | A     |    2.4
+IMG_7178.jpg     9   12.2 |    - (  not run)    - | A     |   12.2
+IMG_7088.jpg     7    8.0 |    - (  not run)    - | A     |    8.0
+IMG_7185.jpg     9    4.6 |    - (  not run)    - | A     |    4.6
+IMG_7183.jpg     2   20.4 |   16 (  3.4 m)    7 | LoFTR |    3.4
+IMG_7184.jpg     8    5.5 |    - (  not run)    - | A     |    5.5
+IMG_6664.jpg     5   18.1 |   12 ( 35.9 m)    7 | A     |   18.1
+IMG_7180.jpg     7    2.5 |    - (  not run)    - | A     |    2.5
+
+mean: knn_mask 11.01 m  ->  knn_mask + gated LoFTR 6.66 m   (median 6.74 -> 5.06)
+Caveat: 10 test images only, 8 from one spot; synthetic objects do not simulate the season change.

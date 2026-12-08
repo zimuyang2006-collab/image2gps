@@ -1,0 +1,9 @@
+submission_v62_224 = v6.1 with every model input derived from the ONE 224 x 224 image of prepare_data (course rule):
+  SALAD on the 224 x 224 image (database SALAD also from 224 x 224); DINOv2-S VLAD on it un-squashed to portrait 238 x 322;
+  LoFTR on its grey un-squashed to 240 x 320 (gated photos 192 x 256); LoFTR minimum inliers 25 (was 20)
+  (photos are portrait 3:4: course protocol "hold your phone upright"; all 1080 own photos and 10 samples are portrait)
+holdout (v1/holdout_224.py, v1/holdout_224b.py): sparse 10.42 m, dense 6.35 m (v6.1 with high-res inputs 10.62 / 6.30;
+  224 without un-squashing 11.37 / 7.10)
+eval_project_a.py, 10 samples: 4.41 m (v6.1 4.16); model.pt 159.7 MB
+compare with v6.1 on 120 photos, same session: 381 s vs 433 s (-12 %); answers identical (< 0.5 m) 98 %, max difference 4.9 m
+leaderboard: v5c 12.54 m / 195 s, v6 12.15 m / 276 s

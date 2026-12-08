@@ -1,0 +1,14 @@
+holdout photos still > 25 m off with the v3 pipeline
+ n  error  cause  details
+  1   55.4  (d)   nearest db photo 5.0 m, first within 10 m at rank 5, answer by LoFTR, best inliers 24
+  2   35.7  (c)   nearest db photo 5.0 m, first within 10 m at rank 25, answer by A, best inliers 0
+  3   45.9  (c)   nearest db photo 8.6 m, first within 10 m at rank 26, answer by A, best inliers 7
+  4   25.2  (d)   nearest db photo 8.6 m, first within 10 m at rank 4, answer by LoFTR, best inliers 71
+  5   43.3  (d)   nearest db photo 5.2 m, first within 10 m at rank 1, answer by LoFTR, best inliers 35
+  6  109.8  (b)   nearest db photo 6.5 m, first within 10 m at rank 375, answer by A, best inliers 13
+  7   78.9  (b)   nearest db photo 9.0 m, first within 10 m at rank 76, answer by LoFTR, best inliers 40
+  8   26.6  (c)   nearest db photo 5.9 m, first within 10 m at rank 8, answer by LoFTR, best inliers 53
+  9   63.0  (a)   nearest db photo 10.0 m, first within 10 m at rank -1, answer by LoFTR, best inliers 27
+
+all 96: mean 12.81 m, >25 m 9.4%, >50 m 4.2%
+causes: (a) no database photo within 10 m, (b) within 10 m exists but not in top-30, (c) in top-30 not top-7, (d) in top-7 but LoFTR chose elsewhere, (e) LoFTR not sure and answer A wrong

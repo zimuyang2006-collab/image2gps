@@ -1,0 +1,8 @@
+=== 10 course samples (September 2024; database = 1080 own photos, v5 models) ===
+ original database                  A mean   4.44  median   3.46  >25m  0.0%  R@1 100.0%  ranks 1 1 1 1 1 1 1 1 1 1
+ max(original, summer)              A mean   4.44  median   3.46  >25m  0.0%  R@1 100.0%  ranks 1 1 1 1 1 1 1 1 1 1
+ summer only for SALAD              A mean   4.44  median   3.46  >25m  0.0%  R@1 100.0%  ranks 1 1 1 1 1 1 1 1 1 1
+
+=== holdout (November photos, no season gap; database 984) -- must not get worse ===
+ original database                  A mean  13.56  median   9.64  >25m  8.3%  R@1 50.0%  ranks 1 1 4 1 1 1 4 1 8 88
+ max(original, summer)              A mean  13.51  median   9.71  >25m  7.3%  R@1 50.0%  ranks 1 1 4 1 1 1 4 1 8 88

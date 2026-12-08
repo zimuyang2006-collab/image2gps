@@ -1,0 +1,5 @@
+﻿submission_dino_v45 = v3 pipeline with DINOv2 at 322 (CLS + VLAD refitted at 322 on all 1080), full LoFTR for every photo,
+multi-photo rule (normal: top 7, >= 20; >= 12 never-seen 7x7 locations: top 30, >= 15); optional LoFTR skip SKIP_SPREAD_M (off)
+holdout (v1/holdout_skip.py, same configuration): sparse 12.07 m (v3 config 12.81), dense 9.21 m (v3 config 10.07)
+eval_project_a.py, 10 samples: 4.63 m (check only); stress test 120 photos, 8 threads: 230.8 s, peak 5.2 GB
+leaderboard: v2 19.34 m (174 s), v3 17.96 m

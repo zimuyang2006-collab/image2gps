@@ -1,0 +1,6 @@
+300 own photos, partners 4-25 m away (best 12 by DINOv2), LoFTR >= 30 inliers
+usable partners per photo: median 2, photos with >= 2: 51%
+heading consistency (median abs deviation from the photo's circular mean heading), over photos with >= 2:
+  p25 7.3 deg, median 15.8 deg, p75 30.9 deg, p90 50.4 deg
+vertical part |c_y| of the direction between cameras: median 0.09 (should be small, ~0.1)
+rule of thumb: bearing error e deg at distance d m -> about d*tan(e) m across the ray

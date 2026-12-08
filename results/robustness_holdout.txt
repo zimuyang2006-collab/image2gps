@@ -1,0 +1,14 @@
+robustness on the holdout split (96 queries, database 984), method = submission C / v7 / v8
+
+clean                mean  10.67 m | median  8.40 | <10 m   62% | > 25 m 6 photos | worse than clean by >25 m: 0 photos
+rot90 (sideways)     mean  16.42 m | median 11.91 | <10 m   43% | > 25 m 14 photos | worse than clean by >25 m: 5 photos
+tilt 10 deg          mean  11.55 m | median  8.33 | <10 m   60% | > 25 m 7 photos | worse than clean by >25 m: 1 photos
+crop 70% (zoom)      mean  11.96 m | median  8.84 | <10 m   59% | > 25 m 7 photos | worse than clean by >25 m: 1 photos
+landscape 4:3 band   mean  12.18 m | median  8.41 | <10 m   59% | > 25 m 7 photos | worse than clean by >25 m: 2 photos
+dark x0.4            mean  11.09 m | median  8.42 | <10 m   60% | > 25 m 6 photos | worse than clean by >25 m: 0 photos
+bright x1.6          mean  10.72 m | median  8.19 | <10 m   66% | > 25 m 5 photos | worse than clean by >25 m: 1 photos
+blur r3              mean  12.38 m | median  8.88 | <10 m   59% | > 25 m 8 photos | worse than clean by >25 m: 2 photos
+grayscale            mean  10.76 m | median  8.20 | <10 m   67% | > 25 m 5 photos | worse than clean by >25 m: 0 photos
+jpeg q15             mean  10.70 m | median  8.56 | <10 m   65% | > 25 m 6 photos | worse than clean by >25 m: 1 photos
+mirror               mean  18.82 m | median 14.57 | <10 m   30% | > 25 m 21 photos | worse than clean by >25 m: 9 photos
+low-res 128          mean  12.16 m | median  8.91 | <10 m   59% | > 25 m 6 photos | worse than clean by >25 m: 3 photos

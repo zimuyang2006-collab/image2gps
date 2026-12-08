@@ -1,0 +1,92 @@
+order,priority,where,latitude,longitude,shoot,plan_order
+1,2,NEW station,39.9510848,-75.1918792,ALL 8 directions (gap between stations),92
+2,2,NEW station,39.9510653,-75.1917583,ALL 8 directions (gap between stations),93
+3,2,NEW station,39.9510903,-75.1916319,ALL 8 directions (gap between stations),94
+4,2,NEW station,39.9511639,-75.1915055,ALL 8 directions (gap between stations),96
+5,2,NEW station,39.9509687,-75.1913722,ALL 8 directions (gap between stations),98
+6,2,NEW station,39.9509611,-75.1913111,ALL 8 directions (gap between stations),99
+7,2,NEW station,39.9509139,-75.1912458,ALL 8 directions (gap between stations),101
+8,2,NEW station,39.9507785,-75.1913375,ALL 8 directions (gap between stations),102
+9,2,NEW station,39.95055,-75.1916125,ALL 8 directions (gap between stations),103
+10,2,station 62,39.9505,-75.1916583,missing NE(35) E(74),104
+11,2,NEW station,39.950459,-75.1917861,ALL 8 directions (gap between stations),105
+12,2,NEW station,39.9504584,-75.1919291,ALL 8 directions (gap between stations),106
+13,2,station 67,39.9504889,-75.1921528,missing E(90) W(268),107
+14,2,station 161,39.9504861,-75.1923667,missing E(89) N(357),108
+15,2,station 162,39.9504972,-75.1923972,missing E(90) N(15),109
+16,2,station 69,39.950532,-75.1924361,missing NW(300) N(344),110
+17,2,NEW station,39.9505646,-75.1924368,ALL 8 directions (gap between stations),111
+18,2,NEW station,39.9506118,-75.1924278,ALL 8 directions (gap between stations),112
+19,2,NEW station,39.9506083,-75.1924924,ALL 8 directions (gap between stations),113
+20,2,station 163,39.9505681,-75.1923722,missing NW(316) SE(136) S(177),114
+21,2,NEW station,39.9507208,-75.1924576,ALL 8 directions (gap between stations),115
+22,2,NEW station,39.9508465,-75.192423,ALL 8 directions (gap between stations),116
+23,2,station 74,39.9509722,-75.1923972,missing N(5) NW(320),117
+24,2,NEW station,39.9509736,-75.1924424,ALL 8 directions (gap between stations),118
+25,2,station 165,39.9510403,-75.1924708,missing SE(140) NE(53),119
+26,2,NEW station,39.951032,-75.1923902,ALL 8 directions (gap between stations),120
+27,2,station 166,39.9511222,-75.1924278,missing SE(132) S(202) NE(47),121
+28,2,station 168,39.951225,-75.1923444,missing N(13) SW(212),122
+29,2,station 76,39.9512722,-75.1923306,ALL 8 directions (holdout failure nearby),123
+30,2,NEW station,39.9513194,-75.1923202,ALL 8 directions (gap between stations),124
+31,2,station 77,39.9513667,-75.1923097,ALL 8 directions (holdout failure nearby),125
+32,2,station 78,39.9514472,-75.1923,ALL 8 directions (holdout failure nearby),126
+33,2,NEW station,39.9515028,-75.1922805,ALL 8 directions (gap between stations),127
+34,2,NEW station,39.951718,-75.1922236,ALL 8 directions (gap between stations),128
+35,2,station 98,39.9519361,-75.1921694,missing NE(38) SW(214),129
+36,2,station 101,39.9520417,-75.1921694,missing E(102) S(180) NW(328),130
+37,2,NEW station,39.9520243,-75.1920056,ALL 8 directions (gap between stations),131
+38,2,NEW station,39.9519889,-75.1918416,ALL 8 directions (gap between stations),132
+39,2,station 96,39.9519833,-75.1917278,missing SE(124) S(172),133
+40,2,station 94,39.9519583,-75.1916722,missing SE(126) SW(206) W(267) NW(300),134
+41,2,station 93,39.9518972,-75.1917111,missing E(77) NE(26),135
+42,2,NEW station,39.9518778,-75.1915166,ALL 8 directions (gap between stations),136
+43,2,NEW station,39.9517972,-75.191482,ALL 8 directions (gap between stations),137
+44,2,station 137,39.9515111,-75.1911583,missing NW(308) E(89),138
+45,2,station 20,39.9515139,-75.1909028,missing E(93); ALL 8 directions (holdout failure nearby),141
+46,2,NEW station,39.9515111,-75.1908375,ALL 8 directions (gap between stations),142
+47,2,station 21,39.9515083,-75.1907722,ALL 8 directions (holdout failure nearby),143
+48,2,NEW station,39.9513292,-75.1908792,ALL 8 directions (gap between stations),146
+49,2,NEW station,39.9512583,-75.1908528,ALL 8 directions (gap between stations),148
+50,2,station 19,39.9512722,-75.1909167,missing NE(60) N(13) S(172),149
+51,2,station 151,39.9513083,-75.1907056,ALL 8 directions (holdout failure nearby),153
+52,2,NEW station,39.9513416,-75.1906556,ALL 8 directions (gap between stations),154
+53,2,station 150,39.951375,-75.1906056,ALL 8 directions (holdout failure nearby),155
+54,2,NEW station,39.951407,-75.1905639,ALL 8 directions (gap between stations),156
+55,2,station 38,39.9514389,-75.1905222,missing W(280) NE(36),157
+56,2,NEW station,39.9515416,-75.1904223,ALL 8 directions (gap between stations),158
+57,2,station 149,39.95165,-75.1904,missing S(175); ALL 8 directions (holdout failure nearby),159
+58,2,station 179,39.9516944,-75.1904,missing S(177) E(73); ALL 8 directions (holdout failure nearby),160
+59,2,NEW station,39.9517361,-75.1903764,ALL 8 directions (gap between stations),161
+60,2,station 37,39.9517083,-75.1903417,ALL 8 directions (holdout failure nearby),162
+61,2,station 108,39.9517778,-75.1903528,missing NE(38); ALL 8 directions (holdout failure nearby),163
+62,2,NEW station,39.9518348,-75.1903375,ALL 8 directions (gap between stations),164
+63,2,station 36,39.9518583,-75.1902694,missing E(101) N(354),165
+64,2,NEW station,39.9518111,-75.1902653,ALL 8 directions (gap between stations),166
+65,2,NEW station,39.9519208,-75.1902778,ALL 8 directions (gap between stations),167
+66,2,NEW station,39.952032,-75.1902889,ALL 8 directions (gap between stations),168
+67,2,NEW station,39.9521902,-75.1902778,ALL 8 directions (gap between stations),169
+68,2,NEW station,39.9526348,-75.1920402,ALL 8 directions (gap between stations),172
+69,3,station 100,39.9521111,-75.1922264,missing NE(47),176
+70,3,station 174,39.9520778,-75.1921778,missing NW(312),177
+71,3,station 95,39.9519556,-75.19175,missing SE(153),178
+72,3,station 170,39.9518389,-75.1914361,missing SW(220),179
+73,3,station 89,39.9512111,-75.1914444,missing SW(225),180
+74,3,station 46,39.9511306,-75.1918556,missing SE(157),181
+75,3,station 60,39.9507306,-75.191375,missing NE(31),182
+76,3,station 61,39.9506,-75.1915667,missing SW(215),183
+77,3,station 158,39.9505583,-75.1915139,missing SW(242),184
+78,3,station 157,39.9505361,-75.1914972,missing NW(320),185
+79,3,station 63,39.9504903,-75.1917,missing W(263),186
+80,3,station 159,39.9504778,-75.1918333,missing W(275),187
+81,3,station 64,39.9504278,-75.1918722,missing NE(31),188
+82,3,station 68,39.9504875,-75.1922028,missing E(82),189
+83,3,station 160,39.9504972,-75.1922833,missing E(95),190
+84,3,station 164,39.9507542,-75.1925056,missing S(170),191
+85,3,station 72,39.9507861,-75.192432,missing N(7),192
+86,3,station 24,39.9514722,-75.1905139,missing NE(59),193
+87,3,station 25,39.9514806,-75.1904833,missing SW(242),194
+88,3,station 26,39.9515,-75.1904528,missing SW(239),195
+89,3,station 35,39.9518444,-75.1901778,missing W(281),196
+90,3,station 180,39.9518917,-75.1903222,missing SE(113),197
+91,3,station 114,39.9524528,-75.1902167,missing N(350),198

@@ -1,0 +1,25 @@
+s1 of normal cells (own photos, leave-station-out): p1=0.335  p5=0.411  p10=0.454  p20=0.508  p50=0.614
+s1 of the 10 samples' cells:                        p1=0.306  p5=0.327  p10=0.358  p20=0.389  p50=0.487
+
+=== 10 course samples: error (m) ===
+D_all output (leaderboard)               mean  18.98  median  11.16  >25m 2
+cells vote, none dropped                 mean  16.71  median   5.72  >25m 2
+drop cells with s1 < p1 (0.335)          mean  15.74  median   5.63  >25m 2
+drop cells with s1 < p5 (0.411)          mean  13.65  median   5.63  >25m 1
+drop cells with s1 < p10 (0.454)         mean  13.96  median   5.26  >25m 1
+drop cells with s1 < p20 (0.508)         mean  15.55  median   8.43  >25m 1
+
+per sample: error (m) / cells kept out of 9
+              D_all output | cells vote, none dropp | drop cells with s1 < p | drop cells with s1 < p | drop cells with s1 < p | drop cells with s1 < p
+IMG_7182.jpg    94.0       |   94.2 (9/9) |   79.3 (7/9) |   70.6 (3/9) |   79.9 (2/9) |   79.9 (2/9)
+IMG_7181.jpg     4.5       |    4.1 (9/9) |    4.1 (9/9) |    4.1 (9/9) |    4.1 (9/9) |    4.1 (9/9)
+IMG_7179.jpg     2.2       |    3.2 (9/9) |    3.2 (9/9) |    3.0 (8/9) |    2.9 (7/9) |    2.1 (5/9)
+IMG_7178.jpg    17.2       |    0.9 (9/9) |    0.9 (9/9) |    0.9 (9/9) |    0.6 (8/9) |   16.0 (4/9)
+IMG_7088.jpg     4.8       |    8.0 (9/9) |   11.6 (8/9) |    8.3 (7/9) |    8.3 (7/9) |   11.0 (5/9)
+IMG_7185.jpg     7.0       |    3.4 (9/9) |    3.4 (9/9) |    3.4 (9/9) |    4.7 (8/9) |    3.3 (7/9)
+IMG_7183.jpg    26.6       |   26.3 (9/9) |   28.2 (8/9) |   19.6 (2/9) |   19.6 (2/9) |   19.6 (2/9)
+IMG_7184.jpg    15.3       |    7.3 (9/9) |    7.1 (8/9) |    7.1 (8/9) |    5.8 (6/9) |    5.8 (3/9)
+IMG_6664.jpg    17.0       |   18.0 (9/9) |   18.0 (9/9) |   17.8 (5/9) |   12.0 (2/9) |   12.0 (2/9)
+IMG_7180.jpg     1.2       |    1.7 (9/9) |    1.6 (8/9) |    1.6 (7/9) |    1.6 (7/9) |    1.5 (6/9)
+
+Caveat: only 10 test images, 8 from one spot.

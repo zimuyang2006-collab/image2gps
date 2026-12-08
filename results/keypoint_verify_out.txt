@@ -1,0 +1,41 @@
+chosen on 100 own photos (LSO) by mean of 'V top-1':  K = 30, min inliers m = 50
+SIFT long edge 512px, RootSIFT, Lowe ratio 0.8, fundamental-matrix RANSAC 1.5px
+
+=== 10 course samples (chosen parameters) ===
+submission knn_mask (leaderboard 25.72 m) mean  11.00  median   6.75  >25m 1
+A knn_mask mean (k10)                    mean  11.01  median   6.74  >25m 1
+V top-1                                  mean  10.64  median   5.85  >25m 1
+V top-3 medoid                           mean  10.64  median   5.85  >25m 1
+V inlier-weighted mean                   mean  10.64  median   5.85  >25m 1
+
+per sample: error m | rank of first photo within 10 m: knn_mask -> after re-rank | inliers best / 2nd | used V? | best inliers among photos within 10 m
+                 A knn_mask mean (k10)                 V top-1          V top-3 medoid  V inlier-weighted mean
+IMG_7182.jpg                      33.8                    33.8                    33.8                    33.8  |  28 ->   1 |   12 /   11 | no  |   12
+IMG_7181.jpg                       2.5                     3.4                     3.4                     3.4  |   1 ->   1 |   87 /   42 | yes |   87
+IMG_7179.jpg                       2.4                     2.4                     2.4                     2.4  |   1 ->   1 |   34 /   29 | no  |   34
+IMG_7178.jpg                      12.2                     2.5                     2.5                     2.5  |   1 ->   1 |   77 /   25 | yes |   77
+IMG_7088.jpg                       8.0                    11.5                    11.5                    11.5  |   2 ->   2 |   63 /   35 | yes |   35
+IMG_7185.jpg                       4.6                     6.2                     6.2                     6.2  |   1 ->   1 |   66 /   36 | yes |   66
+IMG_7183.jpg                      20.4                    20.4                    20.4                    20.4  |  11 ->   9 |    9 /    9 | no  |    8
+IMG_7184.jpg                       5.5                     5.5                     5.5                     5.5  |   1 ->   1 |   27 /   12 | no  |   27
+IMG_6664.jpg                      18.1                    18.1                    18.1                    18.1  |  18 ->  11 |   10 /   10 | no  |    8
+IMG_7180.jpg                       2.5                     2.5                     2.5                     2.5  |   1 ->   1 |   32 /   13 | no  |   32
+
+=== 100 own photos, leave-station-out (chosen parameters) ===
+A knn_mask mean (k10)                    mean   6.95  median   5.93
+V top-1                                  mean   8.32  median   7.72
+V top-3 medoid                           mean   8.26  median   7.66
+V inlier-weighted mean                   mean   7.99  median   6.89
+
+=== full grid, mean m (own LSO used to choose; sample columns only for transparency) ===
+   K    m   own A  own V1  own V3  own Vw |   smp A  smp V1  smp V3  smp Vw
+  30   12    6.95   10.58   10.29    7.93 |   11.01    8.03    7.00    8.18
+  30   20    6.95    9.38    9.29    8.13 |   11.01   10.68    9.65   10.25
+  30   30    6.95    8.77    8.72    7.70 |   11.01   10.64    9.61    9.95
+  30   50    6.95    8.32    8.26    7.99 |   11.01   10.64   10.64   10.64
+  50   12    6.95   11.06   10.91    8.71 |   11.01    8.23    8.23   11.01
+  50   20    6.95    9.58    9.52    8.41 |   11.01   10.68   10.68   10.84
+  50   30    6.95    8.77    8.72    7.74 |   11.01   10.64   10.64   10.52
+  50   50    6.95    8.32    8.26    7.99 |   11.01   10.64   10.64   10.64
+
+Caveat: only 10 test images, 8 from one spot. Own photos: same 100 as region_*.py (RandomState(0)).

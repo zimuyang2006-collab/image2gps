@@ -1,0 +1,27 @@
+=== choosing on own photos (leave-station-out), mean error m ===
+A mean k=10 T=0.1                   7.39
+B mode best: K=30 T=0.05 h=20.0     8.96
+(optimistic) C top-3 on own photos   7.11   D top-3   8.77
+(optimistic) C top-5 on own photos   7.30   D top-5   8.90
+
+=== 10 course samples (evaluated once) ===
+A mean (leaderboard 25.72 m version)   mean  11.01  median   6.74  max   33.8  >25m 1
+B mode K=30 T=0.05 h=20                mean   9.74  median   5.03  max   27.0  >25m 1
+C region top-3 + mean                  mean  12.14  median   5.20  max   36.5  >25m 2
+D region top-3 + mode                  mean   9.97  median   4.87  max   28.1  >25m 1
+C region top-5 + mean                  mean  12.32  median   6.74  max   40.4  >25m 1
+D region top-5 + mode                  mean   9.49  median   4.98  max   24.9  >25m 0
+
+per sample (m):  A mean (leaderboard 25.72 m version) | B mode K=30 T=0.05 h=20 | C region top-3 + mean | D region top-3 + mode | C region top-5 + mean | D region top-5 + mode
+IMG_7182.jpg      33.8     27.0     36.5     24.2     40.4     24.3
+IMG_7181.jpg       2.5      3.9      3.0      3.9      2.5      3.9
+IMG_7179.jpg       2.4      2.3      1.4      2.3      2.4      2.3
+IMG_7178.jpg      12.2      1.8     15.3      2.2     12.2      1.8
+IMG_7088.jpg       8.0      4.6      4.9      4.4      8.0      4.5
+IMG_7185.jpg       4.6      5.5      4.4      5.3      4.6      5.5
+IMG_7183.jpg      20.4     19.9     20.4     21.5     20.4     19.8
+IMG_7184.jpg       5.5      5.6      5.5      5.6      5.5      5.6
+IMG_6664.jpg      18.1     24.5     29.3     28.1     24.7     24.9
+IMG_7180.jpg       2.5      2.3      0.7      2.3      2.5      2.3
+
+Caveat: only 10 test images, 8 from one spot.

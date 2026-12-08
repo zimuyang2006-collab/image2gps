@@ -1,0 +1,4 @@
+IMG_7182.jpg LoFTR  | best within 10 m   88 | best 10-30 m   59 | best > 30 m   27 (median 0) | first photo within 10 m at rank   1/305 | top-1 error   3.4 m | top-5: 88@3m, 72@7m, 61@7m, 59@15m, 47@15m | 99 s on cuda
+IMG_7183.jpg LoFTR  | best within 10 m   55 | best 10-30 m   22 | best > 30 m   12 (median 0) | first photo within 10 m at rank   1/305 | top-1 error   3.4 m | top-5: 55@3m, 22@15m, 15@7m, 14@15m, 12@131m | 102 s on cuda
+IMG_6664.jpg LoFTR  | best within 10 m   57 | best 10-30 m   25 | best > 30 m   11 (median 7) | first photo within 10 m at rank   1/367 | top-1 error   7.8 m | top-5: 57@8m, 29@3m, 25@24m, 19@3m, 17@8m | 125 s on cuda
+IMG_7178.jpg LoFTR  | best within 10 m  421 | best 10-30 m  275 | best > 30 m   39 (median 7) | first photo within 10 m at rank   1/295 | top-1 error   2.5 m | top-5: 421@2m, 412@2m, 275@14m, 149@19m, 92@8m | 33 s on cuda

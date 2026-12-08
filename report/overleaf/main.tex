@@ -1,0 +1,396 @@
+% CIS 4190/5190 Fall 2026 -- Final project report, Image2GPS. Upload this whole folder to Overleaf (pdfLaTeX).
+% Main text = Sections 1-5 (5 pages + references); Appendix A holds extra figures. \todo{...} marks items still open.
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}          % text width 6.9 in = print width of the full-width figures (8 pt figure text)
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}                          % before newtxmath
+\usepackage{newtxtext,newtxmath}             % Times for text and math
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\usepackage{placeins}                         % \FloatBarrier
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+
+\title{\vspace{-1.2em}Image2GPS on Penn's Engineering Campus:\\Retrieval with Geometric Verification, and When More Photos Beat a Bigger Model}
+\author{Zimu Yang \quad (solo team, Group ID 962386)}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\begin{abstract}
+\noindent We predict the latitude and longitude of a photo taken on the walkways between 33rd and 34th Street and between Walnut and Spruce Street.
+We collected 1{,}556 geotagged photos ourselves and built a CPU-only pipeline that
+(i)~ranks our own photos with three complementary descriptors (a fine-tuned ConvNeXt-Tiny with an unseen-region filter, DINOv2-SALAD, and DINOv2 patch VLAD),
+(ii)~checks the best candidates geometrically with LoFTR and RANSAC, and
+(iii)~returns the inlier-weighted mean position of the verified candidates.
+The final model reaches \textbf{11.35\,m} mean error on the hidden 120-photo test set (course baseline 63.41\,m, $-82\%$) at 1.95\,s per photo on CPU.
+Our exploratory analysis asks whether data or method limits accuracy: once the pipeline was in place, 197 photos at uncovered walkways reduced the error three times as much as the last method change.
+\end{abstract}
+
+%=====================================================================
+\section{Data collection and curation}
+\label{sec:data}
+
+\paragraph{Protocol.}
+We followed the course protocol at every station: stand on the walkway, hold the phone upright at eye level, and turn in place, taking eight photos about $45^\circ$ apart with the main camera at $1\times$, without zoom or filters (Fig.~\ref{fig:protocol}).
+All photos come from one iPhone~17. We covered the inner sidewalks of the four border streets and all inner paths of the test region (Fig.~\ref{fig:region}).
+The photos were taken in five sessions, on November 21, 23 and 24 (1{,}080 photos after cleaning), November 30 (197) and December 1 (279).
+The first three days were simply the days the author was free; the last two were re-shoots planned from the coverage map to fill walkways that the first week had missed.
+Different days also give different light and foot traffic.
+
+\begin{figure}[!t]
+\centering
+\begin{minipage}[t]{0.385\linewidth}\centering
+\includegraphics[height=2.3in]{figures/region_map.png}
+\caption{Test region (red outline) as given in the course handout.}
+\label{fig:region}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\linewidth}\centering
+\includegraphics[height=2.3in]{figures/map_coverage.png}
+\caption{All 1{,}556 photos at their GPS position. Blue: Nov 21--24; orange: Nov 30; green: Dec 1; red rings: removed for drift (basemap: OpenStreetMap).}
+\label{fig:coverage}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}\centering
+\includegraphics[height=2.3in]{figures/fig_protocol.pdf}
+\caption{One station on Smith Walk: eight photos, turning in place.}
+\label{fig:protocol}
+\end{minipage}
+\end{figure}
+
+\paragraph{Curation.}
+HEIC originals were rotated by their EXIF orientation, resized to a long edge of 512\,px, stored as JPEG and stripped of all metadata.
+Two zoomed photos that break the protocol were removed.
+Labels come from the phone GPS, which is noisy: photos taken at one spot spread over several metres.
+Photos within 2.5\,m of each other were therefore grouped into \emph{stations} (connected components; 192 stations in the first 1{,}080 photos, median 5 photos, largest span 7.1\,m), and every photo takes the median position of its station.
+Re-shoot photos were grouped only among themselves, so no earlier label ever moved.
+
+\paragraph{GPS drift on December 1.}
+In a courtyard and under a building canopy the December~1 positions drifted by 11--19\,m.
+We detect this with geometry: if LoFTR finds at least 50 inliers between a new photo and an earlier photo, both show the same scene, so their labels should agree.
+A new label more than 10\,m from the position predicted from earlier photos is suspect, and groups that are at least half suspect were removed (28 of 279 photos, Fig.~\ref{fig:drift} in the appendix).
+Moving the suspect labels instead of removing them made the leaderboard worse, so we only remove.
+
+\paragraph{Splits for internal evaluation.}
+(a)~\emph{Validation split} for the early regression and classification models: stations were clustered into 40 areas with $k$-means and about 20\% of the stations of every area were held out (143 / 49 stations, 839 / 241 photos), so no station is in both sets.
+(b)~\emph{Holdout split} for the retrieval models: 14 whole stations (96 photos) are removed from the database, from ConvNeXt training and from fitting the VLAD vocabulary and PCA.
+In the \emph{sparse} setting no photo of the query's station is in the database (a new place); in the \emph{dense} setting its other photos stay in (an already covered place).
+(c)~The ten labelled course photos serve only as a sanity check and were never used for tuning.
+
+\paragraph{Final dataset.}
+1{,}556 photos were collected; 28 were removed for drift, so the retrieval database of the final model holds \textbf{1{,}528} photos.
+Hugging Face dataset: \todo{link}.
+
+%=====================================================================
+\section{Model design and iterations}
+\label{sec:model}
+
+\paragraph{From regression to classification to retrieval.}
+The course baseline (ResNet-18 regressing latitude and longitude) scored 63.41\,m on the leaderboard and 35.6\,m on our validation split.
+With one training recipe (metric coordinates, a robust distance loss, AdamW with cosine schedule, 30 epochs), augmentation (small rotations, crops, colour jitter, no horizontal flip because left--right layout is a cue) gave 38.3$\to$34.2\,m, ConvNeXt-Tiny \citep{liu2022convnet} instead of ResNet-18 34.2$\to$23.7\,m, and soft-label classification over 40 $k$-means regions instead of regression 23.7$\to$15.1\,m.
+Classification can say ``either here or there'', while regression averages two candidate places into a point between them.
+Since every test photo shows a place we also photographed, we then treated the task as image retrieval: the position of the most similar own photo is the answer.
+With the same backbone this improved the leaderboard from 28.58 to 25.72\,m, and all later work builds on retrieval.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_pipeline.pdf}
+\caption{Final inference pipeline. Blue: trained by us; grey: frozen pretrained weights; orange: fitted on our photos.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Final pipeline (Fig.~\ref{fig:pipeline}).}
+\emph{Step 1, retrieve.} Three descriptors are compared by cosine similarity with all $N=1{,}528$ database photos:
+the ConvNeXt-Tiny fine-tuned as the region classifier above;
+DINOv2-SALAD \citep{izquierdo2024salad}, a place-recognition head on DINOv2 \citep{oquab2024dinov2} with the authors' weights;
+and a VLAD \citep{jegou2010vlad} of DINOv2 ViT-S patch tokens as in AnyLoc \citep{keetha2024anyloc}, with 64 visual words and PCA to 256 dimensions fitted on our photos.
+Before pooling the ConvNeXt feature map, the query is split into $3\times3$ cells, and a cell is dropped if its best cosine similarity to any database cell at the same or a neighbouring position is below 0.41 (at least two cells are kept; Fig.~\ref{fig:cells} in the appendix).
+This removes objects that are not in our photos, such as a parked trailer.
+The three similarity vectors $s^{(b)}\in\mathbb{R}^N$ live on different scales (Fig.~\ref{fig:fusion}a), so each is standardised over the database and the three are summed:
+\begin{equation}
+S_j=\sum_{b\in\{\text{ConvNeXt},\,\text{SALAD},\,\text{VLAD}\}}\frac{s^{(b)}_j-\mu^{(b)}}{\sigma^{(b)}},\qquad j=1,\dots,N .
+\end{equation}
+Fig.~\ref{fig:retrieval} in the appendix shows why: on this course sample each branch alone puts a wrong place first (23\,m, 75\,m), while the fused ranking puts a photo 7.8\,m away first.
+
+\emph{Step 2, verify.} LoFTR \citep{sun2021loftr} matches the query with the top $K=7$ candidates (long edge 320\,px); matches with confidence $\ge0.5$ are checked with fundamental-matrix RANSAC \citep{fischler1981ransac} (1.5\,px), and the inlier count $n_i$ scores candidate $i$.
+A \emph{gate} handles photos with much unseen content: if at least 12 of the 49 locations of the $7\times7$ ConvNeXt feature map match nothing in our photos (threshold 0.296, the 5th percentile on own photos), the shortlist grows to $K=30$ and the minimum inlier count drops from 20 to 15 (Fig.~\ref{fig:cells}d and Fig.~\ref{fig:verify}).
+The gate fires for 1\% of our own photos and for 91\% of synthetic photos with pasted objects.
+
+\emph{Step 3, average.} If the best candidate has at least $m$ inliers ($m=20$, or 15 when gated), the answer is the inlier-weighted mean of the verified set $V$:
+\begin{equation}
+\hat p=\frac{\sum_{i\in V} n_i\,p_i}{\sum_{i\in V} n_i},\qquad V=\{\,i\le K:\ n_i\ge\max(m,\ \tfrac12\max_k n_k)\,\}.
+\end{equation}
+Otherwise the answer is a softmax-weighted mean of the top-3 fused positions ($T=0.2$).
+Averaging candidates with comparable support interpolates between neighbouring stations that see the same scene; on the holdout it reduced the error from 15.4 to 13.7\,m compared with taking the single best photo.
+In Fig.~\ref{fig:average} two candidates pass, and their weighted mean is 6.3\,m from the truth, against 8.9\,m for the fallback.
+
+\paragraph{The $224\times224$ rule and the CPU budget.}
+The course requires the $224\times224$ image as the only input. For DINOv2 and LoFTR we un-squash it back to portrait 3:4 ($238\times322$, $240\times320$), which is valid because the protocol requires upright portrait photos; this rule cost about 0.5\,m on the leaderboard.
+The test runs on CPU within 7 minutes and allows only numpy, pandas, torch, torchvision, scikit-learn and OpenCV.
+We therefore rewrote LoFTR, DINOv2 and the SALAD head in plain torch inside \texttt{model.py}, stored large weight matrices and database descriptors as int8 with one scale per row (model file 293$\to$158\,MB, 98\% of answers unchanged within 0.5\,m), stored the database photos as greyscale JPEG, batched candidates of equal size and cached database LoFTR features.
+The final model needs 1.95\,s per photo on the leaderboard (about 4 minutes for 120 photos).
+
+%=====================================================================
+\section{Evaluation protocol and results}
+\label{sec:eval}
+The metric is the mean haversine distance in metres, as on the leaderboard.
+Each change was first measured on the holdout split in both settings; it was kept only if the holdout error dropped by more than about 0.3\,m (the run-to-run noise) and a 120-photo CPU run still fit in 7 minutes, and only then was it uploaded.
+When a version regressed on the leaderboard (14.38\,m for a version with many changes at once), we uploaded the changes one at a time to find the cause instead of tuning on the leaderboard.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Pipeline (holdout: 96 photos of 14 stations) & Sparse (m) & Dense (m) \\
+\midrule
+ConvNeXt retrieval with cell filter & 19.36 & 14.28 \\
++ LoFTR verification & 17.87 & 11.97 \\
++ DINOv2 global descriptor (z-score fusion) & 13.64 & 11.36 \\
++ DINOv2 patch VLAD & 12.81 & 10.07 \\
+DINOv2 at 322\,px, LoFTR for every photo & 12.07 & 9.21 \\
++ SALAD (replaces the DINOv2 global descriptor) & 11.67 & 7.81 \\
+LoFTR at 320\,px, VLAD as third score & 11.15 & 6.63 \\
+Final: all inputs from the $224\times224$ image, with gate & \textbf{10.67} & -- \\
+\midrule
+Oracle: always the nearest database photo & 6.5\phantom{0} & -- \\
+\bottomrule
+\end{tabular}
+\caption{Holdout ablation, adding one component at a time: sparse $-45\%$, dense $-54\%$ (Fig.~\ref{fig:buildup} in the appendix). The final 224-only method was measured in the sparse setting only.}
+\label{tab:holdout}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_lb_progress.pdf}
+\caption{Every leaderboard submission in order. Blue: method change; orange: more or cleaner photos with the method fixed; hollow: regressed and reverted. Brackets: change caused by photos alone.}
+\label{fig:lb}
+\end{figure}
+
+\paragraph{Results.}
+Table~\ref{tab:holdout} lists the holdout ablation and Fig.~\ref{fig:lb} every submission.
+DINOv2 features gave the largest single gain (17.87$\to$13.64\,m).
+Pretrained descriptors with a plain nearest-neighbour lookup and no training reach only 23.7--39.5\,m on the holdout, against 10.67\,m for our pipeline (Fig.~\ref{fig:baselines}).
+In the sparse setting every combination of branches beats every single branch (Fig.~\ref{fig:branches}), so the branches make different mistakes.
+On the ten course samples the final model has a mean error of 6.7\,m and a median of 6.0\,m (Fig.~\ref{fig:samples}).
+The final submission scores \textbf{11.35\,m} on the leaderboard.
+
+\FloatBarrier
+%=====================================================================
+\section{Exploratory components}
+
+Table~\ref{tab:explore} gives an overview; the main components are described below.
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Type & Question or idea & Outcome \\
+\midrule
+Analysis & Is the bottleneck data or method? & Late gains came from photos at uncovered places; both saturate (Table~\ref{tab:datamethod}). \\
+Technique & Unseen-region filter and gate & Drops never-seen cells; widens verification for photos with new objects (Fig.~\ref{fig:cells}). \\
+Technique & Verification-based interpolation & Inlier-weighted mean of verified candidates: 15.4$\to$13.7\,m on the holdout. \\
+Analysis & Robustness to distribution shift & Colour and compression $<0.5$\,m; blur and crops 1--2\,m; sideways and mirrored photos fail. \\
+Dataset & Geometric check of noisy GPS labels & 28 drifted photos found with LoFTR and removed; relabelling was worse. \\
+Code & CPU-only single-file pipeline & LoFTR, DINOv2 and SALAD rewritten in torch, int8 storage; 1.95\,s per photo. \\
+\bottomrule
+\end{tabularx}
+\caption{Exploratory components.}
+\label{tab:explore}
+\end{table}
+
+\subsection{Analysis: is the bottleneck data or method?}
+\paragraph{Question.} The holdout error kept falling with each method change, but the leaderboard stalled near 12\,m. Should the remaining time go into the model or into photos?
+\paragraph{Design.} We uploaded single changes with everything else fixed, so the leaderboard difference measures one factor (Table~\ref{tab:datamethod}).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Single change & Kind & Before (m) & After (m) & $\Delta$ (m) & $\Delta$ (\%) \\
+\midrule
++241 photos (839$\to$1{,}080), same model & data & 36.47 & 28.58 & $-7.89$ & $-21.6$ \\
+VLAD as third score, LoFTR at 320\,px (last method change) & method & 12.54 & 12.15 & $-0.39$ & $-3.1$ \\
++197 photos at uncovered walkways (Nov 30) & data & 12.68 & 11.48 & $-1.20$ & $-9.5$ \\
++279 photos after coverage was complete (Dec 1) & data & 11.48 & 11.36 & $-0.12$ & $-1.0$ \\
+$-28$ photos with drifted GPS & data & 11.36 & 11.35 & $-0.01$ & $-0.1$ \\
+\bottomrule
+\end{tabular}
+\caption{Leaderboard effect of single changes, each uploaded on its own.}
+\label{tab:datamethod}
+\end{table}
+
+\paragraph{Findings.}
+The method matters first: retrieval with verification and DINOv2 features took the error from 63.41 to about 12\,m, and on the holdout our pipeline errs 2--4 times less than untrained nearest-neighbour baselines.
+After that, each method change gave less than 0.4\,m, while 197 photos at walkways we had not covered cut 1.20\,m, three times the last method change, at unchanged run time.
+Data saturates too: once the walkways were covered, 279 more photos gave only 0.12\,m.
+Seasonal change was small for our method: queried with the November~30 photos against the November~21--24 database, the unchanged model erred by 6.25\,m on average (median 4.9\,m).
+\paragraph{Interpretation and limitations.}
+Verification fixes \emph{ranking} mistakes (the right photo is in the database but not first) but cannot fix \emph{coverage} mistakes (no photo of that place and direction).
+On unseen stations even an oracle that always picks the nearest database photo errs by 6.5\,m, so the remaining error depends mostly on how far the nearest own photo is and on how the test photos differ from ours in time, device and viewpoint.
+We cannot see per-photo leaderboard errors, so this remains an inference from aggregate scores.
+
+\subsection{Technique: unseen-region filter, gate and verification-based interpolation}
+Test photos can contain objects that are not in our photos, such as a construction trailer. Inspired by patch-level anomaly detection \citep{roth2022patchcore}, we compare every query cell with the database cells at the same or neighbouring positions and drop cells that match nothing; the fine $7\times7$ count decides whether a wider verification is needed.
+Thresholds were set from own photos only (5th percentile, leave-station-out) and from synthetic photos with pasted objects.
+In Fig.~\ref{fig:verify} the trailer hides most of the view; the gate widens the search to the top 30 and LoFTR picks the right photo (15 inliers, 3.4\,m away) over a wrong place 53\,m away (7 inliers).
+Ideas we tried and did not keep are listed in Table~\ref{tab:notkept} in the appendix.
+
+\subsection{Analysis: robustness to distribution shift}
+We perturbed the 96 holdout photos one way at a time and re-ran the full pipeline (Fig.~\ref{fig:robust}).
+Brightness, greyscale and JPEG quality 15 change the error by $+0.03$ to $+0.42$\,m; tilt, crops, blur, low resolution and a landscape band by $+0.88$ to $+1.71$\,m.
+Sideways ($+5.75$\,m) and mirrored ($+8.15$\,m) photos fail, because every database photo is an upright portrait and neither the descriptors nor LoFTR are rotation or mirror invariant.
+Night photos and other phones were not tested.
+
+\subsection{Comparison with the state of the art}
+Place-recognition descriptors (SALAD, AnyLoc-style VLAD on DINOv2) are robust to appearance change but only rank candidates; detector-free matchers such as LoFTR verify reliably but are too slow to run against all photos on a CPU.
+Our pipeline combines both: retrieve with three descriptors, then verify only the top 7.
+Classification approaches for planet-scale geolocation inspired our region classifier, but at campus scale with dense own photos retrieval was clearly better (25.72 vs.\ 28.58\,m with the same backbone).
+
+%=====================================================================
+\section{Individual contributions}
+This is a one-person team. Zimu Yang collected and curated all photos, set the research directions and made every design decision:
+treating the task as retrieval, rejecting never-seen image regions, geometric verification, checking local results against the leaderboard, and re-shooting uncovered places.
+\textbf{Use of AI assistance.} The implementation was done with an AI coding assistant (Claude Code) under the author's direction: it wrote and ran the experiment and build scripts, suggested published methods matching the author's ideas (e.g.\ PatchCore, AnyLoc-style VLAD, LoFTR, SALAD), and produced analysis tables and figures. The author reviewed the results and decided what to keep.
+
+\paragraph{Code and data.} Code: \todo{GitHub link or zip}. Dataset: \todo{Hugging Face link}.
+
+\FloatBarrier
+\begin{thebibliography}{10}\small
+\setlength{\itemsep}{1pt}
+\bibitem[Fischler and Bolles(1981)]{fischler1981ransac}
+Fischler, M.~A., \& Bolles, R.~C. (1981). Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography. \emph{Communications of the ACM, 24}(6), 381--395.
+\bibitem[Izquierdo and Civera(2024)]{izquierdo2024salad}
+Izquierdo, S., \& Civera, J. (2024). Optimal transport aggregation for visual place recognition. In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}.
+\bibitem[J\'egou et~al.(2010)]{jegou2010vlad}
+J\'egou, H., Douze, M., Schmid, C., \& P\'erez, P. (2010). Aggregating local descriptors into a compact image representation. In \emph{Proceedings of the IEEE Computer Society Conference on Computer Vision and Pattern Recognition} (pp.~3304--3311).
+\bibitem[Keetha et~al.(2024)]{keetha2024anyloc}
+Keetha, N., Mishra, A., Karhade, J., Jatavallabhula, K.~M., Scherer, S., Krishna, M., \& Garg, S. (2024). AnyLoc: Towards universal visual place recognition. \emph{IEEE Robotics and Automation Letters, 9}(2), 1286--1293.
+\bibitem[Liu et~al.(2022)]{liu2022convnet}
+Liu, Z., Mao, H., Wu, C.-Y., Feichtenhofer, C., Darrell, T., \& Xie, S. (2022). A ConvNet for the 2020s. In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition} (pp.~11976--11986).
+\bibitem[Oquab et~al.(2024)]{oquab2024dinov2}
+Oquab, M., Darcet, T., Moutakanni, T., Vo, H., Szafraniec, M., Khalidov, V., \ldots\ Bojanowski, P. (2024). DINOv2: Learning robust visual features without supervision. \emph{Transactions on Machine Learning Research}.
+\bibitem[Roth et~al.(2022)]{roth2022patchcore}
+Roth, K., Pemula, L., Zepeda, J., Sch\"olkopf, B., Brox, T., \& Gehler, P. (2022). Towards total recall in industrial anomaly detection. In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition} (pp.~14318--14328).
+\bibitem[Sun et~al.(2021)]{sun2021loftr}
+Sun, J., Shen, Z., Wang, Y., Bao, H., \& Zhou, X. (2021). LoFTR: Detector-free local feature matching with transformers. In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition} (pp.~8922--8931).
+\end{thebibliography}
+
+%=====================================================================
+\clearpage
+\appendix
+\section{Additional figures and tables}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_alg_cells.pdf}
+\caption{Unseen-region detection on two course samples. (a, c) Best similarity of each $3\times3$ cell to the database cells; red $\times$: dropped (below 0.41). (b, d) Red squares: the 7$\times$7 locations that match nothing in our photos; at 12 or more the gate fires.}
+\label{fig:cells}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_alg_retrieval.pdf}
+\caption{Top-3 database photos of each branch and of the fused ranking for course sample IMG\_6664, with their distance to the true position. Database photos are stored in greyscale inside the model file.}
+\label{fig:retrieval}
+\end{figure}
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_alg_fusion.pdf}
+\caption{z-score fusion for course sample IMG\_6664. (a) Raw cosine similarities of the query to all 1{,}528 database photos have different means and spreads per branch. (b) Contributions of the three standardised scores to the fused score of the top-8 photos; brackets: distance to the true position.}
+\label{fig:fusion}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_alg_verify.pdf}
+\caption{Verification and averaging for course sample IMG\_7088 (not gated). (a) RANSAC inliers of the top-7 fused candidates; candidates with at least $\max(20,\ \tfrac12\cdot220)$ inliers are verified. (b) Positions in metres relative to the truth. The inlier-weighted mean of the two verified photos is 6.3\,m off; the fallback would be 8.9\,m off.}
+\label{fig:average}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_verify_example.pdf}
+\caption{Gated example, course sample IMG\_7183. Green lines: matches consistent with one epipolar geometry (RANSAC inliers); red lines: rejected matches. The rank-1 photo is verified; the final error is 3.4\,m.}
+\label{fig:verify}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_holdout_buildup.pdf}
+\caption{Holdout error as components are added (values of Table~\ref{tab:holdout}).}
+\label{fig:buildup}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/fig_baselines.pdf}
+\caption{Pretrained descriptors with nearest-neighbour lookup and no training, against our pipeline (sparse holdout).}
+\label{fig:baselines}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/fig_robustness.pdf}
+\caption{Change of the holdout error (96 photos, sparse) under one perturbation at a time; full pipeline.}
+\label{fig:robust}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/fig_gps_drift.pdf}
+\caption{Drift check for the 279 photos of December 1. Large errors on the left are new places not covered by earlier photos, so they are kept.}
+\label{fig:drift}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/fig_branches.pdf}
+\caption{Each retrieval branch alone and in combination on the holdout, each followed by the same LoFTR verification (top 7).}
+\label{fig:branches}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[b]{0.66\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/fig_sample_predictions.pdf}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/fig_sample_map.png}
+\end{minipage}
+\caption{Final model on the ten course sample photos: error per photo (mean 6.7\,m, median 6.0\,m) and true (black) against predicted (red) positions. Sanity check only: 8 of the 10 photos come from one spot.}
+\label{fig:samples}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\toprule
+Idea (inspiration) & Outcome \\
+\midrule
+Four-layer model: frozen stem, CRN-style spatial weights, Transformer, region and offset heads & validation 16.0 vs.\ 15.1\,m, leaderboard 39.46 vs.\ 36.47\,m: no gain \\
+Patch voting: every cell matched on its own, Lowe ratio test & better median, worse mean (one never-seen object dominates) \\
+Matching by layout of never-seen regions (PatchCore) & own photos 6.9$\to$11--15\,m: grid cells on campus are not distinctive \\
+SIFT / ORB / ASIFT + RANSAC, colour histograms & fail on hard photos; ASIFT works but takes about 1{,}000\,s per photo \\
+Choosing among verified candidates by viewpoint; position from the essential matrix & heading consistent only to $\pm16^\circ$ (median): too coarse \\
+PCA whitening or a learned projection of descriptors & holdout 16.3$\to$16.4--20.7\,m \\
+Two-stage or coarse-only LoFTR on 20 candidates & more accurate, but does not fit the CPU budget \\
+Weights inliers$^2$ with a lower selection ratio & holdout 11.15$\to$10.62\,m, but no leaderboard gain \\
+Moving drifted labels instead of removing them & leaderboard worse \\
+\bottomrule
+\end{tabularx}
+\caption{Directions explored and not kept.}
+\label{tab:notkept}
+\end{table}
+
+\end{document}

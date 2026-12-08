@@ -1,0 +1,27 @@
+relative-novelty threshold (p95 of normal) = 1.068; share of locations kept as seen per sample: 0.95, 0.97, 0.97, 0.96, 0.96, 0.90, 0.98, 0.90, 0.97, 0.97
+
+=== 10 course samples (parameters fixed in advance) ===
+submission knn_mask (leaderboard 25.72 m) mean  11.00  median   6.75  >25m 1
+A region-masked kNN                      mean  13.00  median   8.20  >25m 2
+B layout, no region mask                 mean  18.47  median  10.31  >25m 2
+C region mask + layout                   mean  15.46  median  10.31  >25m 2
+
+per sample: error m [rank of first photo within 10 m]
+                knn_mask        A region-masked kNN   B layout, no region mask     C region mask + layout
+IMG_7182.jpg        33.8               35.9 [ 26]                 79.2 [  2]                 49.0 [  3]  
+IMG_7181.jpg         2.5                2.5 [  1]                 10.9 [  1]                 10.9 [  1]  
+IMG_7179.jpg         2.4                3.0 [  1]                  3.0 [  1]                  3.0 [  1]  
+IMG_7178.jpg        12.2               15.6 [  1]                  9.7 [  3]                  9.7 [  3]  
+IMG_7088.jpg         8.0                8.3 [  2]                 14.2 [  3]                 14.2 [  1]  
+IMG_7185.jpg         4.6                8.1 [  1]                  7.4 [  1]                  7.4 [  1]  
+IMG_7183.jpg        20.4               29.7 [  8]                 35.2 [  1]                 35.2 [  1]  
+IMG_7184.jpg         5.5                5.5 [  1]                  2.7 [  1]                  2.7 [  1]  
+IMG_6664.jpg        18.1               20.4 [ 28]                 19.4 [ 27]                 19.4 [ 27]  
+IMG_7180.jpg         2.5                1.1 [  1]                  3.1 [  2]                  3.1 [  2]  
+
+=== sanity: 100 own photos, leave-station-out (no season change here) ===
+A region-masked kNN                      mean   6.99  median   6.06
+B layout, no region mask                 mean  11.96  median   9.77
+C region mask + layout                   mean  12.55  median   9.77
+
+Caveat: only 10 test images, 8 from one spot. Defaults: shortlist 30, shift +-2, tolerance +-1, top-3.

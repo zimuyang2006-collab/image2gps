@@ -1,0 +1,19 @@
+LoFTR long 256, shortlist 30. Wrong-place inliers (own photos vs shortlisted own photos > 30 m, n = 382): p50 7, p90 15, p95 19, p99 32, max 60
+=> threshold m = ceil(p99) = 33;  gate: LoFTR only if kept cells <= 5 of 9
+own photos that would pass the gate: 0/100
+
+=== 10 course samples ===
+file          kept  A err | LoFTR best (dist) 2nd | used  | final err
+IMG_7182.jpg     3   33.8 |   20 (  7.3 m)    7 | A     |   33.8
+IMG_7181.jpg     9    2.5 |    - (  not run) -   | A     |    2.5
+IMG_7179.jpg     8    2.4 |    - (  not run) -   | A     |    2.4
+IMG_7178.jpg     9   12.2 |    - (  not run) -   | A     |   12.2
+IMG_7088.jpg     7    8.0 |    - (  not run) -   | A     |    8.0
+IMG_7185.jpg     9    4.6 |    - (  not run) -   | A     |    4.6
+IMG_7183.jpg     2   20.4 |   16 (  3.4 m)    7 | A     |   20.4
+IMG_7184.jpg     8    5.5 |    - (  not run) -   | A     |    5.5
+IMG_6664.jpg     5   18.1 |   12 ( 35.9 m)    7 | A     |   18.1
+IMG_7180.jpg     7    2.5 |    - (  not run) -   | A     |    2.5
+
+mean: knn_mask 11.01 m  ->  knn_mask + gated LoFTR 11.01 m   (median 6.74 -> 6.74)
+Caveat: only 10 test images, 8 from one spot. Gate and percentile rule fixed before looking at the samples.

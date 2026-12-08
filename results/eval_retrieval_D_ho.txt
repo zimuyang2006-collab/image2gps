@@ -1,0 +1,33 @@
+=== eval_retrieval: run D_ho  (D:\Upenn\Courses\ROBO\CIS 5190\5190 Final project\v1\runs\D_ho) ===
+database D:\Upenn\Courses\ROBO\CIS 5190\5190 Final project\dataset_holdout\train.csv  (984 photos)   device cuda
+origin [39.95159722, -75.19163611]  backbone convnext_tiny  head cls  K=40
+fixed settings: k=10, T=0.1; knn_mask grid 3x3 spatial, floor = p5 of database s1 (leave-station-out 2.5 m) = 0.4123, min 2 cells kept
+database s1: p1=0.352 p5=0.412 p10=0.454 p20=0.509 p50=0.619
+
+--- holdout (own photos, whole stations held out): 96 photos; cells kept mean 8.19/9; query cells below floor 9.0% ---
+  (a) region head          mean   20.95  median   13.26  max  164.51  >25m  16/96
+  (b) kNN k10 T0.1         mean   20.75  median   11.68  max  178.97  >25m  16/96
+  (c) knn_mask k10 T0.1    mean   20.42  median   11.66  max  139.49  >25m  17/96
+
+--- 10 course samples (Sept 2024): 10 photos; cells kept mean 7.00/9; query cells below floor 23.3% ---
+  (a) region head          mean   20.37  median   14.22  max   90.80  >25m   2/10
+  (b) kNN k10 T0.1         mean   17.02  median    7.92  max   62.78  >25m   3/10
+  (c) knn_mask k10 T0.1    mean   17.70  median    7.95  max   62.91  >25m   3/10
+
+--- per sample error (m) ---
+  file              head     kNN  knn_mask  cells kept /9
+  IMG_7182.jpg      90.8    62.8      62.9  2
+  IMG_7181.jpg       3.7     4.9       4.9  9
+  IMG_7179.jpg      16.7     3.1       3.5  8
+  IMG_7178.jpg      15.4    11.7      14.4  8
+  IMG_7088.jpg       1.5     6.4       6.4  8
+  IMG_7185.jpg       7.8     9.5       9.5  9
+  IMG_7183.jpg      21.1    36.8      38.3  6
+  IMG_7184.jpg      13.1     5.9       5.9  9
+  IMG_6664.jpg      29.0    25.2      27.1  3
+  IMG_7180.jpg       4.8     4.0       4.0  8
+
+Main row: (c) knn_mask. Compare runs on BOTH query sets.
+Caveat: own photos (Nov 21-24 2026, one phone) have no season change, so the holdout measures general
+retrieval quality between nearby spots, not cross-season robustness; the 10 samples are few (8 from one spot).
+Note: train.py saves the epoch with the best val error = the holdout's region-head error (mild optimistic bias).

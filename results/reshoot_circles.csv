@@ -1,0 +1,4 @@
+area,n_samples,latitude,longitude,radius_m,shoot
+A,8,39.952411,-75.191578,42,walk every path inside the circle; stop every ~5 m; 8 photos per stop (turn ~45 deg each)
+B,1,39.951503,-75.191794,40,walk every path inside the circle; stop every ~5 m; 8 photos per stop (turn ~45 deg each)
+C,1,39.952575,-75.191208,40,walk every path inside the circle; stop every ~5 m; 8 photos per stop (turn ~45 deg each)

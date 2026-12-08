@@ -1,0 +1,16 @@
+Basic baseline: pretrained descriptor + nearest neighbours, no training, mean error (m)
+
+=== ResNet-18 (ImageNet) ===
+  holdout (96 q, db 984)               1-NN  39.52 | 3-NN  38.31 | 5-NN  42.91 | 10-NN  49.23   (1-NN median 19.2, >25 m 38%)
+  crossday (197 q of 11-30, db 1080)   1-NN  40.53 | 3-NN  36.69 | 5-NN  37.65 | 10-NN  40.67   (1-NN median 23.4, >25 m 47%)
+  samples (10 q, db 1277)              1-NN  34.70 | 3-NN  39.36 | 5-NN  38.29 | 10-NN  41.27   (1-NN median 10.7, >25 m 30%)
+
+=== ConvNeXt-Tiny (ImageNet) ===
+  holdout (96 q, db 984)               1-NN  32.22 | 3-NN  33.13 | 5-NN  36.82 | 10-NN  42.90   (1-NN median 15.0, >25 m 30%)
+  crossday (197 q of 11-30, db 1080)   1-NN  30.28 | 3-NN  32.97 | 5-NN  33.90 | 10-NN  36.46   (1-NN median 13.3, >25 m 37%)
+  samples (10 q, db 1277)              1-NN  45.32 | 3-NN  46.01 | 5-NN  43.73 | 10-NN  39.20   (1-NN median 34.3, >25 m 60%)
+
+=== DINOv2 ViT-S CLS ===
+  holdout (96 q, db 984)               1-NN  23.69 | 3-NN  23.99 | 5-NN  28.07 | 10-NN  33.41   (1-NN median 12.4, >25 m 25%)
+  crossday (197 q of 11-30, db 1080)   1-NN  15.25 | 3-NN  17.57 | 5-NN  19.21 | 10-NN  23.40   (1-NN median 8.0, >25 m 16%)
+  samples (10 q, db 1277)              1-NN  25.08 | 3-NN  30.24 | 5-NN  26.98 | 10-NN  27.46   (1-NN median 5.4, >25 m 30%)

@@ -1,0 +1,5 @@
+﻿submission_loftr_v3 (fine 7x7 gate >= 12 never-seen locations, LRU cache of 120 own-photo LoFTR features, threads = min(16, available CPUs))
+eval_project_a.py, 10 course samples, CPU: avg_distance_m 6.657, total_infer_s 18.1
+stress test 120 photos (10 samples + 24 gated synthetic + 86 own), 16 threads: predict 194 s, peak memory 3.64 GB
+stress test 120 photos, 8 threads: predict 210 s
+model.pt and preprocess.py identical to submission_loftr

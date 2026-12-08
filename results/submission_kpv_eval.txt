@@ -1,0 +1,6 @@
+﻿submission_kpv evaluated with 5190 final template/eval_project_a.py on the 10 course samples, CPU only (CUDA hidden)
+num_examples: 10
+avg_infer_ms: 2940.667   (includes one-time SIFT of the 1080 stored photos, ~25 s)
+total_infer_s: 29.407
+avg_distance_m: 10.640
+baseline submission_knn_mask on the same run: avg_distance_m 11.013, total_infer_s 0.231

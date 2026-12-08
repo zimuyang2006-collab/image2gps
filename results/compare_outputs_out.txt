@@ -1,0 +1,38 @@
+
+=== val(241): mean / median error (m) ===
+a_current        mean  15.07   median  12.14   max  107.5
+b_local_15m      mean  17.14   median  12.74   max  154.8
+b_local_30m      mean  16.30   median  12.83   max  154.4
+b_local_50m      mean  14.98   median  11.26   max  154.1
+c_knn_1          mean  15.82   median  10.53   max  156.8
+c_knn_3          mean  14.34   median  10.27   max  149.3
+c_knn_5          mean  14.10   median  10.00   max  120.7
+c_knn_10         mean  14.00   median   9.96   max  112.7
+d_hybrid_5       mean  14.31   median  10.18   max  142.2
+d_hybrid_10      mean  14.27   median  10.41   max  145.9
+d_hybrid_20      mean  14.34   median  10.30   max  145.6
+
+=== samples(10): mean / median error (m) ===
+a_current        mean  23.74   median  15.86   max   90.9
+b_local_15m      mean  29.28   median  16.26   max  123.5
+b_local_30m      mean  26.83   median  18.22   max  120.8
+b_local_50m      mean  26.47   median  17.47   max  123.4
+c_knn_1          mean  23.45   median  22.13   max   38.5
+c_knn_3          mean  18.38   median  21.78   max   31.2
+c_knn_5          mean  17.96   median  19.23   max   34.5
+c_knn_10         mean  19.90   median  17.58   max   46.6
+d_hybrid_5       mean  19.17   median  21.73   max   35.5
+d_hybrid_10      mean  19.79   median  20.95   max   38.8
+d_hybrid_20      mean  20.11   median  20.54   max   45.3
+
+per-image error (m): file, a_current, b_local_30m, c_knn_5, d_hybrid_10
+IMG_7182.jpg     90.9   120.8    34.5    38.8
+IMG_7181.jpg      5.4     1.8     5.1     5.9
+IMG_7179.jpg     22.9    29.1    27.2    26.4
+IMG_7178.jpg     17.1    30.2    23.9    29.6
+IMG_7088.jpg      9.6     5.9     6.1     5.6
+IMG_7185.jpg      8.1     5.1     4.7     5.8
+IMG_7183.jpg     22.2    19.5    27.3    26.7
+IMG_7184.jpg     14.6    16.9    14.5    15.5
+IMG_6664.jpg     38.8    31.8    33.7    38.4
+IMG_7180.jpg      7.7     7.2     2.5     5.2

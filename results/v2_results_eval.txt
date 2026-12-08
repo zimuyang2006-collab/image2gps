@@ -1,0 +1,3 @@
+
+===== Local backend check on val set, 2026/11/27 ÷‹ŒÂ 12:32:06.41 =====
+v2_full   avg_distance_m=16.023   total_infer_s=7.832

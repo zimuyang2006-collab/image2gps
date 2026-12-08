@@ -1,0 +1,31 @@
+relative-novelty threshold (p95 of normal) = 0.884; share of locations kept as seen per sample: 0.96, 0.98, 0.97, 0.96, 0.97, 0.89, 0.97, 0.91, 0.97, 0.98
+
+=== 10 course samples (parameters fixed in advance) ===
+submission knn_mask (leaderboard 25.72 m) mean  11.00  median   6.75  >25m 1
+A region-masked kNN (k10)                mean  12.75  median   8.16  >25m 2
+L top-1                                  mean  13.63  median   4.64  >25m 2
+L top-3 medoid                           mean  10.37  median   6.76  >25m 1
+RRF(A,L) top-1                           mean  12.03  median   6.04  >25m 3
+RRF(A,L) top-3 medoid                    mean  12.55  median   6.43  >25m 3
+
+per sample: error m [rank of first photo within 10 m]
+                knn_mask   A region-masked kNN (k10                    L top-1             L top-3 medoid             RRF(A,L) top-1      RRF(A,L) top-3 medoid
+IMG_7182.jpg        33.8               34.4 [ 22]                  7.3 [  1]                  7.3 [  1]                 27.2 [  6]                 27.2 [  6]  
+IMG_7181.jpg         2.5                2.5 [  1]                  3.4 [  1]                 14.9 [  1]                  3.4 [  1]                  3.4 [  1]  
+IMG_7179.jpg         2.4                2.1 [  1]                  2.5 [  1]                  2.5 [  1]                  2.5 [  1]                  2.5 [  1]  
+IMG_7178.jpg        12.2               15.5 [  1]                  2.5 [  1]                  2.5 [  1]                  2.5 [  1]                  2.5 [  1]  
+IMG_7088.jpg         8.0                8.2 [  2]                  3.3 [  1]                 11.5 [  1]                 11.5 [  2]                 11.5 [  2]  
+IMG_7185.jpg         4.6                8.1 [  1]                  6.2 [  1]                  6.2 [  1]                  6.2 [  1]                  6.2 [  1]  
+IMG_7183.jpg        20.4               29.8 [  8]                 72.7 [  3]                 27.2 [  3]                 27.2 [  3]                 27.2 [  3]  
+IMG_7184.jpg         5.5                5.5 [  1]                  5.9 [  1]                  5.9 [  1]                  5.9 [  1]                  6.7 [  1]  
+IMG_6664.jpg        18.1               20.3 [ 28]                 30.0 [ 23]                 23.3 [ 23]                 31.5 [ 29]                 35.9 [ 29]  
+IMG_7180.jpg         2.5                1.0 [  1]                  2.5 [  1]                  2.5 [  1]                  2.5 [  1]                  2.5 [  1]  
+
+=== sanity: 100 own photos, leave-station-out (no season change here) ===
+A region-masked kNN (k10)                mean   6.89  median   6.07
+L top-1                                  mean  14.41  median  11.39
+L top-3 medoid                           mean  14.27  median  12.16
+RRF(A,L) top-1                           mean  11.31  median  10.12
+RRF(A,L) top-3 medoid                    mean  11.63  median   9.94
+
+Caveat: only 10 test images, 8 from one spot. Defaults: shortlist 30, scales 0.8/1/1.25, shifts +-4, tolerance +-1, PCA-128 local features. Final rules fixed before running.

@@ -1,0 +1,10 @@
+IMG_7182.jpg long=512 masked=True kp=2290: best inliers 15 (photo 3.4 m away); top8 = 15@3m, 15@7m, 14@7m, 13@15m, 12@55m, 12@36m, 12@29m, 11@87m | best within 10 m: 15 inliers, rank 1; median over all photos 7
+IMG_7182.jpg long=1024 masked=True kp=3763: best inliers 14 (photo 215.7 m away); top8 = 14@216m, 13@120m, 13@194m, 13@40m, 13@7m, 12@92m, 12@37m, 12@44m | best within 10 m: 13 inliers, rank 5; median over all photos 9
+IMG_7183.jpg long=512 masked=True kp=1739: best inliers 10 (photo 215.7 m away); top8 = 10@216m, 10@220m, 10@220m, 10@100m, 9@12m, 9@210m, 9@63m, 9@94m | best within 10 m: 8 inliers, rank 63; median over all photos 0
+IMG_7183.jpg long=1024 masked=True kp=3640: best inliers 13 (photo 68.5 m away); top8 = 13@68m, 12@181m, 12@89m, 12@101m, 12@37m, 11@34m, 11@149m, 11@29m | best within 10 m: 11 inliers, rank 33; median over all photos 8
+IMG_6664.jpg long=512 masked=True kp=1620: best inliers 12 (photo 21.8 m away); top8 = 12@22m, 10@52m, 10@86m, 10@61m, 10@135m, 10@42m, 10@44m, 10@55m | best within 10 m: 8 inliers, rank 81; median over all photos 0
+IMG_6664.jpg long=1024 masked=True kp=2926: best inliers 11 (photo 39.4 m away); top8 = 11@39m, 11@105m, 11@121m, 11@33m, 11@121m, 11@54m, 11@143m, 11@113m | best within 10 m: 10 inliers, rank 33; median over all photos 7
+IMG_7178.jpg long=512 masked=False kp=1575: best inliers 78 (photo 2.5 m away); top8 = 78@2m, 34@14m, 25@8m, 23@2m, 20@19m, 16@100m, 15@72m, 15@25m | best within 10 m: 78 inliers, rank 1; median over all photos 9
+IMG_7178.jpg long=1024 masked=False kp=4001: best inliers 60 (photo 2.5 m away); top8 = 60@2m, 38@44m, 31@14m, 29@8m, 26@14m, 21@15m, 21@73m, 19@41m | best within 10 m: 60 inliers, rank 1; median over all photos 11
+IMG_7181.jpg long=512 masked=False kp=1957: best inliers 90 (photo 3.4 m away); top8 = 90@3m, 42@7m, 39@3m, 24@15m, 22@15m, 21@7m, 17@15m, 16@40m | best within 10 m: 90 inliers, rank 1; median over all photos 9
+IMG_7181.jpg long=1024 masked=False kp=4001: best inliers 56 (photo 3.4 m away); top8 = 56@3m, 32@3m, 23@7m, 21@15m, 18@38m, 18@44m, 17@41m, 17@15m | best within 10 m: 56 inliers, rank 1; median over all photos 10

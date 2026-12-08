@@ -1,0 +1,7 @@
+﻿submission_dino = submission_loftr_v3 + fused retrieval (ConvNeXt knn_mask z-score + DINOv2 ViT-S/14 CLS at 448 z-score), top-3, T=0.2
+choice of DINOv2 variant / fusion / K / T on the holdout split (96 photos of 14 unseen stations, database 984), v1/dino_holdout.py:
+  ConvNeXt D_ho alone 19.19 m (>25 m 17.7 %)  ->  DINOv2 cls448 + ConvNeXt 16.28 m (>25 m 11.5 %)
+eval_project_a.py, 10 course samples, CPU: avg_distance_m 5.076, total_infer_s 9.8 (samples only a check)
+stress test 120 photos: 8 threads 99.5 s, 16 threads 113.0 s, peak memory about 4.0 GB
+model.pt 151.1 MB
+retrieval tricks on LSO (v1/retrieval_tune.py): DBA, query expansion, multi-scale crop gave no gain -> not used

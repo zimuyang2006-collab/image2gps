@@ -1,0 +1,5 @@
+﻿submission_v5 = ConvNeXt knn_mask + DINOv2-SALAD (CVPR 2024, authors' weights, GPL-3.0 aggregator code vendored) retrieval,
+z-scores summed, answer A top-3 T=0.2; LoFTR full for every photo, multi-photo rule (normal top 7 >= 20; gated top 30 >= 15)
+holdout (v1/holdout_salad.py, 'cnx + salad sq'): sparse 12.09 m (v4.5 12.07), dense 7.69 m (v4.5 9.21), dense > 50 m 1.0 %
+eval_project_a.py, 10 samples: 4.60 m (check only); stress test 120 photos, 8 threads: 300.5 s, peak 5.6 GB; model.pt 292.7 MB
+leaderboard so far: v2 19.34, v3 17.96

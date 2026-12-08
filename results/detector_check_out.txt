@@ -1,0 +1,12 @@
+IMG_7182.jpg SIFT   kp  1756 | best within 10 m   13 | best 10-30 m   14 | best > 30 m   12 (median 9) | first photo within 10 m at rank   2/305 | top-1 error  17.0 m | 17 s
+IMG_7182.jpg ORB    kp  2729 | best within 10 m   12 | best 10-30 m   15 | best > 30 m   15 (median 10) | first photo within 10 m at rank  11/305 | top-1 error  11.6 m | 16 s
+IMG_7182.jpg ASIFT  kp 25691 | best within 10 m   42 | best 10-30 m   32 | best > 30 m   20 (median 14) | first photo within 10 m at rank   1/305 | top-1 error   7.3 m | 1075 s
+IMG_7183.jpg SIFT   kp  1657 | best within 10 m   10 | best 10-30 m   11 | best > 30 m   11 (median 8) | first photo within 10 m at rank  21/305 | top-1 error 108.2 m | 14 s
+IMG_7183.jpg ORB    kp  2694 | best within 10 m   14 | best 10-30 m   17 | best > 30 m   19 (median 11) | first photo within 10 m at rank  13/305 | top-1 error 150.7 m | 21 s
+IMG_7183.jpg ASIFT  kp 22073 | best within 10 m   19 | best 10-30 m   21 | best > 30 m   26 (median 14) | first photo within 10 m at rank   9/305 | top-1 error  75.1 m | 619 s
+IMG_6664.jpg SIFT   kp  1548 | best within 10 m   11 | best 10-30 m   11 | best > 30 m   12 (median 9) | first photo within 10 m at rank   3/367 | top-1 error 142.9 m | 26 s
+IMG_6664.jpg ORB    kp  2149 | best within 10 m   12 | best 10-30 m   13 | best > 30 m   14 (median 10) | first photo within 10 m at rank  23/367 | top-1 error 132.8 m | 45 s
+IMG_6664.jpg ASIFT  kp 20258 | best within 10 m   17 | best 10-30 m   20 | best > 30 m   20 (median 14) | first photo within 10 m at rank  25/367 | top-1 error  76.0 m | 1315 s
+IMG_7178.jpg SIFT   kp  1595 | best within 10 m   73 | best 10-30 m   30 | best > 30 m   19 (median 11) | first photo within 10 m at rank   1/295 | top-1 error   2.5 m | 45 s
+IMG_7178.jpg ORB    kp  2827 | best within 10 m   36 | best 10-30 m   14 | best > 30 m   14 (median 11) | first photo within 10 m at rank   1/295 | top-1 error   2.5 m | 33 s
+IMG_7178.jpg ASIFT  kp 27956 | best within 10 m  328 | best 10-30 m   77 | best > 30 m   66 (median 20) | first photo within 10 m at rank   1/295 | top-1 error   2.5 m | 1089 s

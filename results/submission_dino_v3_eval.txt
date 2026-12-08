@@ -1,0 +1,4 @@
+﻿submission_dino_v3 = submission_dino_v2 + DINOv2 patch-token VLAD (64 words, PCA 256, fitted on all 1080) as a third retrieval score
+holdout (with LoFTR multi rule, K 7, m 20): 13.64 -> 12.81 m, >50 m 6.2% -> 4.2% (v1/holdout_pipeline_vlad.py)
+eval_project_a.py, 10 samples: 4.63 m (check only); stress test 120 photos, 8 threads: 187.5 s, peak 5.4 GB; model.pt 164.3 MB
+leaderboard of the previous version submission_dino_v2: 19.34 m, 174 s

@@ -1,0 +1,6 @@
+﻿submission_dino_v2 = submission_dino + LoFTR check of every photo (normal photos: top 7, >= 20 inliers; photos with >= 12 never-seen 7x7 locations: top 30, >= 15),
+answer = inlier-weighted mean of candidates with >= max(m, best/2) inliers; DINOv2 batched; LoFTR cache 300; no time-budget code
+holdout (96 photos of 14 unseen stations): retrieval only 16.28 m -> 13.64 m (median 10.6 -> 8.2), v1/holdout_outliers.py
+eval_project_a.py, 10 course samples: 5.19 m (check only)
+stress test 120 photos, 8 threads: 260 s (earlier runs of the same code on this PC: 245-445 s, the PC's speed varies), peak memory 5.4 GB
+model.pt and preprocess.py identical to submission_dino
