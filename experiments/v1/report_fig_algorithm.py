@@ -26,7 +26,7 @@ import report_figures_v2 as RF    # noqa: E402  (style, save(), colours)
 import report_fig_examples as EX  # noqa: E402  (load(), match())
 
 R_EARTH = 6371000.0
-BR = [("ConvNeXt (cells masked)", RF.BLUE), ("SALAD", RF.GREY), ("patch VLAD", RF.ORANGE)]
+BR = [("ConvNeXt (unseen cells dropped)", RF.BLUE), ("SALAD", RF.GREY), ("patch VLAD", RF.ORANGE)]
 
 
 @torch.no_grad()
@@ -112,9 +112,11 @@ def diag():
 def fig_cells(M, mod, items):
     """items: list of (title, img, analysis)."""
     fig = plt.figure(figsize=(RF.FULL, 2.9))
-    gs = fig.add_gridspec(1, 4, wspace=0.06, left=0, right=1, bottom=0, top=0.84)
+    gs = fig.add_gridspec(1, 4, wspace=0.06, left=0, right=1, bottom=0, top=0.78)
     letters = "abcd"
     for k, (name, img, a) in enumerate(items):
+        fig.text(0.5 * k + 0.003, 0.985, f"{name} ({'ordinary photo' if not a['gated'] else 'new trailer in view'})",
+                 ha="left", va="top", fontweight="bold")
         q = q224(M, img); H, W = q.shape[:2]
         # 3x3 cells with their best similarity to any own-photo cell at the same or a neighbouring position
         ax = fig.add_subplot(gs[2 * k]); ax.imshow(q); ax.set_axis_off()
@@ -126,7 +128,8 @@ def fig_cells(M, mod, items):
                 ax.plot([x0 + 10, x0 + w - 10], [y0 + h - 10, y0 + 10], color=RF.RED, lw=1.0)
             ax.text(x0 + w / 2, y0 + h / 2, f"{a['cell'][c]:.2f}", ha="center", va="center",
                     bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"))
-        ax.set_title(f"({letters[2 * k]}) {name}: 3×3 cells,\n{int(9 - a['keep'].sum())} dropped (score < {M.model.floor:.2f})",
+        ax.set_xlim(0, W); ax.set_ylim(H, 0)
+        ax.set_title(f"({letters[2 * k]}) Step 1a, 3×3 cells:\n{int(9 - a['keep'].sum())} of 9 dropped (< {M.model.floor:.2f})",
                      loc="left")
         # 7x7 locations for the gate
         ax = fig.add_subplot(gs[2 * k + 1]); ax.imshow(q); ax.set_axis_off()
@@ -137,16 +140,78 @@ def fig_cells(M, mod, items):
                     ax.add_patch(plt.Rectangle((x0 + 3, y0 + 3), w - 6, h - 6, fc="none", ec=RF.RED, lw=1.2))
                 else:
                     ax.add_patch(plt.Rectangle((x0, y0), w, h, fc="none", ec="white", lw=0.4))
-        ax.set_title(f"({letters[2 * k + 1]}) 7×7 locations: {a['unseen']}/49\nunseen → "
-                     f"{'gate fires (≥ 12)' if a['gated'] else 'no gate (< 12)'}", loc="left")
+        ax.set_title(f"({letters[2 * k + 1]}) Step 2 gate, 7×7 locations:\n{a['unseen']} of 49 unseen (< {mod.FINE_FLOOR:.2f}) → "
+                     f"{'top 30' if a['gated'] else 'top 7'}", loc="left")
     RF.save(fig, "fig_alg_cells")
+
+
+def fig_grids(M, mod, img, a):
+    """Schematic: where the 3x3 cells (Step 1a) and the 7x7 locations (Step 2 gate) come from."""
+    fig = plt.figure(figsize=(RF.FULL, 2.25))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 137.5); ax.set_ylim(0, 42); ax.set_axis_off()
+    K = "black"
+
+    def arrow(x0, y0, x1, y1):
+        ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", color=K, lw=0.8, mutation_scale=8))
+
+    def grid(x0, y0, s, n, lw=0.5, red=()):
+        for i in range(n):
+            for j in range(n):
+                ax.add_patch(plt.Rectangle((x0 + j * s / n, y0 + s - (i + 1) * s / n), s / n, s / n, fc="white",
+                                           ec=RF.RED if (i, j) in red else K, lw=1.1 if (i, j) in red else lw,
+                                           zorder=3 if (i, j) in red else 2))
+    # query photo
+    q = q224(M, img); ax.imshow(q, extent=(0, 15, 10, 30), zorder=1)
+    ax.text(0, 31.5, "query photo\n(resized to 224×224)", ha="left", va="bottom")
+    arrow(16, 20, 20.5, 20)
+    # ConvNeXt stages
+    ax.text(23, 31.5, "ConvNeXt-Tiny, fine-tuned\non my photos (4 stages)", ha="left", va="bottom")
+    xs, sizes = 23, [10, 8, 6, 4.5]
+    for s, lab in zip(sizes, ["56×56\n×96", "28×28\n×192", "14×14\n×384", "7×7\n×768"]):
+        ax.add_patch(plt.Rectangle((xs, 20 - s / 2), s, s, fc="#e6e6e6", ec=K, lw=0.6))
+        ax.text(xs + s / 2, 20 - sizes[0] / 2 - 1.2, lab, ha="center", va="top")
+        xs += s + 1.4
+    arrow(xs - 0.6, 20, xs + 3.4, 20)
+    # 7x7 feature map
+    x7 = xs + 4; grid(x7, 13, 13, 7)
+    ax.text(x7, 31.5, "7×7 feature map", ha="left", va="bottom")
+    ax.text(x7, 11.8, "49 locations;\neach = one 768-d\nvector for ≈ 32×32\npx of the input", ha="left", va="top")
+    # two branches
+    xb = x7 + 21
+    arrow(x7 + 13.5, 25, xb - 0.8, 34); arrow(x7 + 13.5, 15, xb - 0.8, 8)
+    s = 11; grid(xb, 28.5, s, 3, lw=0.7)
+    grid(xb, 1.5, s, 7, lw=0.35, red={(0, 0), (0, 1), (1, 5), (4, 3), (6, 0)})
+    xt = xb + s + 2.5
+    ax.text(xt, 39.5, "Step 1a (retrieval): 3×3 cells", ha="left", va="top", fontweight="bold")
+    ax.text(xt, 36.0, f"Average the 7×7 map into 9 overlapping\ncells. Compare each cell with my photos'\n"
+            f"cells at the same or a neighbouring spot;\nbest < {M.model.floor:.2f} → cell dropped (keep ≥ 2).\n"
+            f"Kept cells → ConvNeXt descriptor.", ha="left", va="top")
+    ax.text(xt, 14.5, "Step 2 gate (verification): 7×7 locations", ha="left", va="top", fontweight="bold")
+    ax.text(xt, 11.0, f"Each of the 49 locations alone, same test;\nbest < {mod.FINE_FLOOR:.2f} → unseen (red).\n"
+            f"≥ {mod.FINE_GATE_MIN} unseen → LoFTR checks the top 30\n(≥ 15 inliers) instead of the top 7 (≥ 20).",
+            ha="left", va="top")
+    RF.save(fig, "fig_alg_grids")
+
+
+def figs_step1(qname="IMG_6664.jpg", gname="IMG_7183.jpg"):
+    """Only the Step 1 figures (no LoFTR): grids, cells, retrieval, fusion."""
+    mod, M, sa, xydb, xy_of = setup(); res = {}
+    for nm in (qname, gname):
+        r = sa[sa.file_name == nm].iloc[0]
+        img = ImageOps.exif_transpose(Image.open(EX.SAMP / nm)).convert("RGB")
+        res[nm] = (img, analyse(mod, M, img, xy_of(r.Latitude, r.Longitude), xydb, with_loftr=False))
+    (img, a), (gi, ga) = res[qname], res[gname]
+    fig_grids(M, mod, img, a)
+    fig_cells(M, mod, [(qname.split(".")[0], img, a), (gname.split(".")[0], gi, ga)])
+    fig_retrieval(M, img, a)
+    fig_fusion(a, qname.split(".")[0])
 
 
 def fig_retrieval(M, img, a):
     fig = plt.figure(figsize=(RF.FULL, 2.75))
     outer = fig.add_gridspec(1, 2, width_ratios=[0.95, 6], wspace=0.05, left=0, right=1, bottom=0, top=0.93)
     ax = fig.add_subplot(outer[0].subgridspec(2, 1, hspace=0.3)[0]); ax.imshow(q224(M, img)); ax.set_axis_off()
-    ax.set_title("query (224×224\ninput, un-squashed)", loc="left")
+    ax.set_title("query photo", loc="left")
     inner = outer[1].subgridspec(2, 2, wspace=0.08, hspace=0.3)
     rows = [(BR[0][0], np.argsort(-a["raw"][0])), (BR[1][0], np.argsort(-a["raw"][1])),
             (BR[2][0], np.argsort(-a["raw"][2])), ("fused (z-score sum)", a["order"])]
@@ -170,21 +235,22 @@ def fig_fusion(a, name):
     bins = np.linspace(min(r.min() for r in a["raw"]), max(r.max() for r in a["raw"]), 60)
     for (lab, c), r in zip(BR, a["raw"]):
         ax.hist(r, bins=bins, histtype="step", color=c, lw=1.2, label=f"{ {'ConvNeXt': 'ConvNeXt', 'SALAD': 'SALAD', 'patch': 'VLAD'}[lab.split(' ')[0]]}: mean {r.mean() + 0:.2f}, sd {r.std(ddof=1):.2f}".replace("-0.00", "0.00"))
-    ax.set_xlabel("cosine similarity of the query to each own photo"); ax.set_ylabel("own photos")
+    ax.set_xlabel("cosine similarity of the query to each of my photos"); ax.set_ylabel("my photos")
     ax.set_title("(a) raw scores have different scales", loc="left")
     ax.legend(loc="upper right", handlelength=1.4, borderaxespad=0)
     ax.set_ylim(0, ax.get_ylim()[1] * 1.5)
     ax = axs[1]; top = a["order"][:8]
     left = np.zeros(len(top))
     for (lab, c), z in zip(BR, a["zs"]):
-        v = z[top]; ax.barh(np.arange(len(top)), v, left=left, color=c, height=0.62, label=lab, edgecolor="white", lw=0.5)
+        v = z[top]; ax.barh(np.arange(len(top)), v, left=left, color=c, height=0.62, label=lab.split(" (")[0],
+                            edgecolor="white", lw=0.5)
         left += v
     for y, i in enumerate(top):
         ax.text(left[y] + 0.15, y, f"{a['fused'][i]:.1f}", va="center")
     ax.set_yticks(np.arange(len(top)), [f"rank {k + 1} ({a['dist'][i]:.1f} m)" for k, i in enumerate(top)])
     ax.invert_yaxis(); ax.set_xlim(0, left.max() * 1.6)
     ax.set_xlabel("fused score = sum of the three z-scores")
-    ax.set_title(f"(b) top 8 own photos for {name}; brackets: distance to the truth", loc="left")
+    ax.set_title(f"(b) top 8 of my photos for {name}; brackets: distance to the truth", loc="left")
     ax.legend(loc="lower right", handlelength=1.2, borderaxespad=0)
     RF.save(fig, "fig_alg_fusion")
 
@@ -265,5 +331,7 @@ def main(qname="IMG_6664.jpg", vname="IMG_7088.jpg", gname="IMG_7183.jpg"):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["diag"]:
         diag()
+    elif sys.argv[1:2] == ["step1"]:
+        figs_step1()
     else:
         main(*sys.argv[1:])

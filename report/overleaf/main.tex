@@ -114,7 +114,7 @@ the ConvNeXt-Tiny fine-tuned as the region classifier above;
 DINOv2-SALAD \citep{izquierdo2024salad}, a place-recognition head on DINOv2 \citep{oquab2024dinov2} with the authors' weights;
 and a VLAD \citep{jegou2010vlad} of DINOv2 ViT-S patch tokens as in AnyLoc \citep{keetha2024anyloc}, with 64 visual words and PCA to 256 dimensions fitted on our photos.
 Before pooling the ConvNeXt feature map, the query is split into $3\times3$ cells, and a cell is dropped if its best cosine similarity to any database cell at the same or a neighbouring position is below 0.41 (at least two cells are kept; Fig.~\ref{fig:cells} in the appendix).
-This removes objects that are not in our photos, such as a parked trailer.
+The aim is to ignore objects that are not in our photos, such as a parked trailer; its measured effect is small (Section~\ref{sec:technique}).
 The three similarity vectors $s^{(b)}\in\mathbb{R}^N$ live on different scales (Fig.~\ref{fig:fusion}a), so each is standardised over the database and the three are summed:
 \begin{equation}
 S_j=\sum_{b\in\{\text{ConvNeXt},\,\text{SALAD},\,\text{VLAD}\}}\frac{s^{(b)}_j-\mu^{(b)}}{\sigma^{(b)}},\qquad j=1,\dots,N .
@@ -196,7 +196,7 @@ Table~\ref{tab:explore} gives an overview; the main components are described bel
 Type & Question or idea & Outcome \\
 \midrule
 Analysis & Is the bottleneck data or method? & Late gains came from photos at uncovered places; both saturate (Table~\ref{tab:datamethod}). \\
-Technique & Unseen-region filter and gate & Drops never-seen cells; widens verification for photos with new objects (Fig.~\ref{fig:cells}). \\
+Technique & Unseen-region filter and gate & Filter within noise ($-0.33$\,m); gate calibrated on synthetic photos, not ablated (Fig.~\ref{fig:cells}). \\
 Technique & Verification-based interpolation & Inlier-weighted mean of verified candidates: 15.4$\to$13.7\,m on the holdout. \\
 Analysis & Robustness to distribution shift & Colour and compression $<0.5$\,m; blur and crops 1--2\,m; sideways and mirrored photos fail. \\
 Dataset & Geometric check of noisy GPS labels & 28 drifted photos found with LoFTR and removed; relabelling was worse. \\
@@ -237,11 +237,13 @@ Seasonal change was small for our method: queried with the November~30 photos ag
 Verification fixes \emph{ranking} mistakes (the right photo is in the database but not first) but cannot fix \emph{coverage} mistakes (no photo of that place and direction).
 On unseen stations even an oracle that always picks the nearest database photo errs by 6.5\,m, so the remaining error depends mostly on how far the nearest own photo is and on how the test photos differ from ours in time, device and viewpoint.
 We cannot see per-photo leaderboard errors, so this remains an inference from aggregate scores.
+Two components were not shown to help in the final pipeline: the cell filter and the gate (Section~\ref{sec:technique}).
 
-\subsection{Technique: unseen-region filter, gate and verification-based interpolation}
+\subsection{Technique: unseen-region filter, gate and verification-based interpolation}\label{sec:technique}
 Test photos can contain objects that are not in our photos, such as a construction trailer. Inspired by patch-level anomaly detection \citep{roth2022patchcore}, we compare every query cell with the database cells at the same or neighbouring positions and drop cells that match nothing; the fine $7\times7$ count decides whether a wider verification is needed.
 Thresholds were set from own photos only (5th percentile, leave-station-out) and from synthetic photos with pasted objects.
-In Fig.~\ref{fig:verify} the trailer hides most of the view; the gate widens the search to the top 30 and LoFTR picks the right photo (15 inliers, 3.4\,m away) over a wrong place 53\,m away (7 inliers).
+In Fig.~\ref{fig:verify} the trailer hides most of the view; the gated check verifies the right photo (15 inliers, 3.4\,m away) and rejects a wrong place 53\,m away (7 inliers).
+How much this helps was only partly verified. With ConvNeXt retrieval alone, the cell filter changed the holdout error from 20.75 to 20.42\,m, within the run-to-run noise of about 0.3\,m, and it was slightly worse on the ten course samples (17.02 vs.\ 17.70\,m); after SALAD, VLAD and LoFTR were added, its share of the result became smaller still. In an earlier version that ran LoFTR only on gated photos, the gate cut the course-sample error from 11.01 to 6.66\,m, but in the final pipeline every photo is verified and almost no holdout photo triggers the gate, so it was not ablated; in the example above the right photo is already ranked first and the fallback would give the same 3.4\,m.
 Ideas we tried and did not keep are listed in Table~\ref{tab:notkept} in the appendix.
 
 \subsection{Analysis: robustness to distribution shift}
